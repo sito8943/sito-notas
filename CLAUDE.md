@@ -1,14 +1,11 @@
 # sito-notas
 
+Before changing code: load skill `sito-web` (releases: `sito-release`). This file only holds what is specific to this repo; it wins over the skill.
 Notes PWA. Backend: sito-auth (accounts/tokens) + Sito Notes API (data).
 
 ## Hard rules (always)
 
 - Local `ARCHITECTURE_RULES.md` overrides workspace folder structure.
-- Context+Provider (no prop-drilling), business logic out of presentational components, managers exposed via providers, typed domain models, validate external data.
-- One component/hook per file; helpers/constants/types in sibling `utils.ts`/`constants.ts`/`types.ts`; `index.ts` public exports.
-- Routes centralized (`shared/routes.ts`, `as const`), never hardcoded; user-facing strings via i18n.
-- Exceptions to rules must be documented in the PR.
 
 ## On-demand docs
 
@@ -41,8 +38,7 @@ Notes PWA. Backend: sito-auth (accounts/tokens) + Sito Notes API (data).
 - Feature-sliced + atomic design; one component/hook/provider/service per file (see rules).
 - API: `shared/providers/ApiClientProvider` + declaration merging in `app/api/AppApiClient`; HTTP via `shared/lib/http`.
 - Styling: no inline Tailwind chains; sibling `styles.css` per component with `@apply`, `@reference "@/styles/global.css";`, state via modifier classes.
-- Reuse `@sito/ui` and `@sito/feature-usage` (feature-usage: count every user-facing action).
-- Env in `.env*` (do not read/commit secrets).
+- Reuse `@sito/ui`; count every user-facing action with `@sito/feature-usage`.
 
 ## Don't read
 
