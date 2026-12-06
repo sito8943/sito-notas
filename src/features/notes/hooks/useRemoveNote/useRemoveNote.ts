@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useToast } from "@sito/ui";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
 import { useCache } from "@/features/notes/providers/CacheProvider";
 
 // utils
@@ -23,11 +23,11 @@ function useRemoveNote(options: UseRemoveNoteOptions = {}) {
 
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
+  const noteClient = useNoteClient();
   const { refresh } = useCache();
 
   return useMutation({
-    mutationFn: (noteId: number) => appApiClient.Note.remove([noteId]),
+    mutationFn: (noteId: number) => noteClient.remove([noteId]),
     onSuccess: () => {
       refresh();
       toast({ message: t("_pages:home.notes.deleted"), color: "success" });

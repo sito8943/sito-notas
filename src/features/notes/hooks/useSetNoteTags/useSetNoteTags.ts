@@ -10,7 +10,7 @@ import { getRequestErrorKey } from "@/shared/lib/errors";
 import { getNoteDetailKey, getNotesListKey } from "@/features/notes/constants";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
 import { useAccount } from "@/features/auth";
 
 // models
@@ -27,13 +27,13 @@ import { withNoteTags } from "./utils";
 function useSetNoteTags() {
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
+  const noteClient = useNoteClient();
   const { account } = useAccount();
   const listKey = getNotesListKey(account.user?.id);
 
   return useMutation({
     mutationFn: ({ id, tags }: SetNoteTagsVariables) =>
-      appApiClient.Note.setTags({ id, tagIds: tags.map((tag) => tag.id) }),
+      noteClient.setTags({ id, tagIds: tags.map((tag) => tag.id) }),
     onMutate: async ({ id, tags }) => {
       const detailKey = getNoteDetailKey(id);
       await queryClient.cancelQueries({ queryKey: listKey });

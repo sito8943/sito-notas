@@ -10,7 +10,7 @@ import { getRequestErrorKey } from "@/shared/lib/errors";
 import { getNotesListKey } from "@/features/notes/constants";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
 import { useAccount } from "@/features/auth";
 
 // models
@@ -26,12 +26,12 @@ import { applyOrder } from "./utils";
 function useReorderNotes() {
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
+  const noteClient = useNoteClient();
   const { account } = useAccount();
   const listKey = getNotesListKey(account.user?.id);
 
   return useMutation({
-    mutationFn: (ids: number[]) => appApiClient.Note.reorder(ids),
+    mutationFn: (ids: number[]) => noteClient.reorder(ids),
     onMutate: async (ids) => {
       await queryClient.cancelQueries({ queryKey: listKey });
       const previous = queryClient.getQueryData<Note[]>(listKey);

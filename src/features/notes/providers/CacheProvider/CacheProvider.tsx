@@ -12,7 +12,7 @@ import {
 
 // providers
 import { useAccount } from "@/features/auth";
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
 
 // models
 import type { Note } from "@/features/notes/models";
@@ -26,14 +26,14 @@ import { readCachedNotes } from "./utils";
  * cleared when the session ends
  */
 function CacheProvider({ children }: CacheProviderProps) {
-  const appApiClient = useAppApiClient();
+  const noteClient = useNoteClient();
 
   const { account } = useAccount();
   const userId = account.user?.id;
 
   const { data, isLoading, isFetching, isPending, isRefetching } = useQuery({
     queryKey: getNotesListKey(userId),
-    queryFn: () => appApiClient.Note.list(),
+    queryFn: () => noteClient.list(),
     enabled: userId !== undefined,
   });
 

@@ -10,7 +10,7 @@ import { getRequestErrorKey } from "@/shared/lib/errors";
 import { getNoteDetailKey, getNotesListKey } from "@/features/notes/constants";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
 import { useAccount } from "@/features/auth";
 
 // models
@@ -27,13 +27,12 @@ import { withFavorite } from "./utils";
 function useToggleFavorite() {
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
+  const noteClient = useNoteClient();
   const { account } = useAccount();
   const listKey = getNotesListKey(account.user?.id);
 
   return useMutation({
-    mutationFn: (input: SetFavoriteInput) =>
-      appApiClient.Note.setFavorite(input),
+    mutationFn: (input: SetFavoriteInput) => noteClient.setFavorite(input),
     onMutate: async ({ id, favorite }) => {
       const detailKey = getNoteDetailKey(id);
       await queryClient.cancelQueries({ queryKey: listKey });
