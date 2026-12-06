@@ -37,7 +37,8 @@
       "recovery": {
         "question": "Trouble accessing your account?",
         "link": "Recover it here"
-      }
+      },
+      "guest": "Continue as guest"
     },
     "signOut": {
       "title": "Sign Out"

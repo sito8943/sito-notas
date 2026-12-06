@@ -24,7 +24,8 @@
       "recovery": {
         "question": "¿Problemas para acceder?",
         "link": "Recupera tu cuenta"
-      }
+      },
+      "guest": "Continuar como invitado"
     },
     "signUp": {
       "titleThanksFor": "Registrado correctamente",

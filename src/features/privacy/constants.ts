@@ -20,6 +20,7 @@ export const NOTES_FEATURES = [
   "page.recovery",
   "page.update_password",
   "page.public_note",
+  "auth.continue_as_guest",
 ] as const;
 
 /** `AppRoute` keys that are not screens: catch-alls and routes not wired yet */
