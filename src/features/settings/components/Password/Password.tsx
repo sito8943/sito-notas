@@ -13,7 +13,7 @@ import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
 
 // utils
 import { getErrorMessage } from "@/shared/lib/errors";
-import { isHttpError } from "@/shared/lib/http";
+import { isHttpError } from "@sito/app-core";
 import { AppRoute } from "@/shared/routes";
 
 // features

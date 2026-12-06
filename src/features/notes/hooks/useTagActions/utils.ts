@@ -1,5 +1,5 @@
 import { queryClient } from "@/shared/lib/queryClient";
-import { isHttpError } from "@/shared/lib/http";
+import { isHttpError } from "@sito/app-core";
 import { getRequestErrorKey } from "@/shared/lib/errors";
 import { withViewTransition } from "@/shared/lib/viewTransition";
 

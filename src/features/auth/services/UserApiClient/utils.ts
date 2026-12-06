@@ -1,5 +1,5 @@
-import { getJwtExpiry } from "@/shared/lib/http";
-import type { RefreshedTokens } from "@/shared/lib/http";
+import { getJwtExpiry } from "@sito/app-core";
+import type { RefreshedTokens } from "@sito/app-core";
 
 import type { AuthDto, AuthUser } from "@/features/auth/models";
 

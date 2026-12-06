@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
 
 // utils
-import { isHttpError } from "@/shared/lib/http";
+import { isHttpError } from "@sito/app-core";
 import { removeFromLocal, toLocal } from "@/shared/lib/storage";
 
 // constants

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { HttpError } from "@/shared/lib/http";
+import { HttpError } from "@sito/app-core";
 
 import { getShareErrorKey } from "./utils";
 

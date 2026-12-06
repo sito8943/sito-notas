@@ -3,7 +3,7 @@ import type {
   RefreshedTokens,
   SessionListener,
   SessionManager,
-} from "@/shared/lib/http";
+} from "@sito/app-core";
 
 import type { AuthUser } from "@/features/auth/models";
 

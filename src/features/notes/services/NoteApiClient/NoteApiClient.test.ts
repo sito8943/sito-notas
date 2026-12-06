@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { HttpClient } from "@/shared/lib/http";
+import { HttpClient } from "@sito/app-core";
 import { jsonResponse } from "@/test/http";
 
 import { NoteApiClient } from "./NoteApiClient";

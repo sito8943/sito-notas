@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 // utils
-import { isHttpError } from "@/shared/lib/http";
+import { isHttpError } from "@sito/app-core";
 import { getPublicNoteKey } from "@/features/notes/constants";
 
 // providers

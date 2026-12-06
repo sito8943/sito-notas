@@ -14,7 +14,7 @@ import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
 
 // utils
 import { getErrorMessage } from "@/shared/lib/errors";
-import { isHttpError, NETWORK_ERROR_STATUS } from "@/shared/lib/http";
+import { isHttpError, NETWORK_ERROR_STATUS } from "@sito/app-core";
 import { AppRoute, getAbsoluteRoute } from "@/shared/routes";
 
 import type { RecoveryForm } from "./types";
