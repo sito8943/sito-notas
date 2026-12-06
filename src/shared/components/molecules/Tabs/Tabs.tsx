@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useEffect, useRef } from "react";
 
 import { revealTab } from "./utils";
@@ -21,7 +22,7 @@ function Tabs<T extends string | number>(props: TabsProps<T>) {
       ref={listRef}
       role="tablist"
       aria-label={label}
-      className={`tabs ${className}`}
+      className={clsx("tabs", className)}
     >
       {tabs.map((tab) => {
         const selected = tab.value === value;
@@ -33,7 +34,11 @@ function Tabs<T extends string | number>(props: TabsProps<T>) {
             aria-selected={selected}
             disabled={tab.disabled}
             onClick={() => onChange(tab.value)}
-            className={`tabs-tab sito-ui-pressable ${selected ? "selected" : ""}`}
+            className={clsx(
+              "tabs-tab",
+              "sito-ui-pressable",
+              selected && "selected",
+            )}
           >
             {tab.label}
             {tab.count ? (

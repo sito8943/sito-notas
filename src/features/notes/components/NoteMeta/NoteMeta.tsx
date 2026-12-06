@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 
 // utils
@@ -32,7 +33,7 @@ function NoteMeta(props: NoteMetaProps) {
       ) : null}
       {readOnly ? null : (
         /* Announced to screen readers when the save status changes */
-        <span role="status" className={`note-meta-status ${status}`}>
+        <span role="status" className={clsx("note-meta-status", status)}>
           {statusKey ? t(statusKey) : null}
         </span>
       )}

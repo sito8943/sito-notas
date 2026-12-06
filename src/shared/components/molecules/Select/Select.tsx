@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useId } from "react";
 
 // icons
@@ -44,7 +45,7 @@ function Select<T extends string>(props: SelectProps<T>) {
   });
 
   return (
-    <div ref={select.rootRef} className={`select ${className}`}>
+    <div ref={select.rootRef} className={clsx("select", className)}>
       <span id={`${id}-label`} className="sr-only">
         {label}
       </span>

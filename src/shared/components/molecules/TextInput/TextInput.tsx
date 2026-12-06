@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useId } from "react";
 
 import type { TextInputProps } from "./types";
@@ -26,7 +27,7 @@ function TextInput(props: TextInputProps) {
   const helperId = helperText ? `${inputId}-helper` : undefined;
 
   return (
-    <div className={`text-input-container ${containerClassName}`}>
+    <div className={clsx("text-input-container", containerClassName)}>
       <div className="text-input-field">
         <input
           ref={ref}
@@ -36,9 +37,12 @@ function TextInput(props: TextInputProps) {
           aria-describedby={helperId}
           // A blank placeholder lets CSS detect an empty field (:placeholder-shown)
           placeholder=" "
-          className={`text-input ${endAdornment ? "has-adornment" : ""} ${
-            error ? "is-error" : ""
-          } ${className}`}
+          className={clsx(
+            "text-input",
+            Boolean(endAdornment) && "has-adornment",
+            error && "is-error",
+            className,
+          )}
           {...rest}
         />
         <label htmlFor={inputId} className="text-input-label">
@@ -52,7 +56,7 @@ function TextInput(props: TextInputProps) {
       {helperText ? (
         <p
           id={helperId}
-          className={`text-input-helper-text ${error ? "is-error" : ""}`}
+          className={clsx("text-input-helper-text", error && "is-error")}
         >
           {helperText}
         </p>

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { Fragment, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -66,9 +67,10 @@ function BlockMenu({ editor, blockId, isMac }: BlockMenuProps) {
               leading={
                 <FontAwesomeIcon
                   icon={faCheck}
-                  className={`block-menu-check ${
-                    block.id === current.id ? "visible" : ""
-                  }`}
+                  className={clsx(
+                    "block-menu-check",
+                    block.id === current.id && "visible",
+                  )}
                 />
               }
               shortcut={

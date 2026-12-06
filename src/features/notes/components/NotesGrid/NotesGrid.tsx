@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useMediaColumns } from "@/shared/hooks";
 
 import { NOTES_GRID_COLUMNS, NOTES_GRID_MAX_COLUMNS } from "./constants";
@@ -20,7 +21,7 @@ function NotesGrid(props: NotesGridProps) {
     <div
       {...handlers}
       onDragStart={(event) => event.preventDefault()}
-      className={`notes-grid ${draggingId !== null ? "dragging" : ""}`}
+      className={clsx("notes-grid", draggingId !== null && "dragging")}
     >
       {toColumns(notes, columns).map((column, index) => (
         <div key={index} className="notes-grid-column">
@@ -28,9 +29,11 @@ function NotesGrid(props: NotesGridProps) {
             <div
               key={note.id}
               data-note-id={note.id}
-              className={`notes-grid-item ${
-                note.id === draggingId ? "lifted" : ""
-              } ${note.id === overId && note.id !== draggingId ? "target" : ""}`}
+              className={clsx(
+                "notes-grid-item",
+                note.id === draggingId && "lifted",
+                note.id === overId && note.id !== draggingId && "target",
+              )}
             >
               {renderNote(note)}
             </div>

@@ -1,12 +1,12 @@
 @reference "@/styles/global.css";
 
 .splash-screen {
-  @apply fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-light-dark dark:bg-dark-dark transition-opacity duration-500 opacity-100;
+  @apply fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-light-dark opacity-100 transition-opacity duration-500 dark:bg-dark-dark;
 }
 
 /* Fading out before unmount */
 .splash-screen.exiting {
-  @apply opacity-0 pointer-events-none;
+  @apply pointer-events-none opacity-0;
 }
 
 .splash-screen-spinner {

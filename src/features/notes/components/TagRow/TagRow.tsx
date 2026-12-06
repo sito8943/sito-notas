@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -74,9 +75,9 @@ function TagRow(props: TagRowProps) {
           onKeyDown={(event) => {
             if (event.key === "Enter") event.currentTarget.blur();
           }}
-          className={`tag-row-name ${error ? "invalid" : ""}`}
+          className={clsx("tag-row-name", error && "invalid")}
         />
-        <p className={`tag-row-meta ${error ? "error" : ""}`}>
+        <p className={clsx("tag-row-meta", error && "error")}>
           {error
             ? t("_pages:tags.errors.exists")
             : t("_pages:tags.count", { count })}

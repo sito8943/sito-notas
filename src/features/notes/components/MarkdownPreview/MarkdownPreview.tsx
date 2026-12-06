@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useMemo } from "react";
 
 import type { MarkdownPreviewProps } from "./types";
@@ -13,7 +14,7 @@ function MarkdownPreview(props: MarkdownPreviewProps) {
 
   return (
     <div
-      className={`markdown-preview ${className}`}
+      className={clsx("markdown-preview", className)}
       // Sanitized by DOMPurify in toPreviewHtml
       dangerouslySetInnerHTML={{ __html: html }}
     />

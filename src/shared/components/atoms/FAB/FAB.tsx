@@ -1,3 +1,4 @@
+import clsx from "clsx";
 // @sito/ui
 import { IconButton } from "@sito/ui";
 
@@ -17,7 +18,7 @@ export const FAB = (props: FABProps) => {
     <IconButton
       {...rest}
       variant={variant}
-      className={`fab ${position} ${className}`}
+      className={clsx("fab", position, className)}
     />
   );
 };

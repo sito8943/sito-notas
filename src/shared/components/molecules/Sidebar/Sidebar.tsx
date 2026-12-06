@@ -1,3 +1,4 @@
+import clsx from "clsx";
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAnglesLeft, faAnglesRight } from "@fortawesome/free-solid-svg-icons";
@@ -28,7 +29,7 @@ function Sidebar(props: SidebarProps) {
   const toggleLabel = open ? labels.collapse : labels.expand;
 
   return (
-    <aside className={`sidebar ${open ? "open" : ""}`}>
+    <aside className={clsx("sidebar", open && "open")}>
       <div className="sidebar-header">
         <div
           className="sidebar-brand primary"

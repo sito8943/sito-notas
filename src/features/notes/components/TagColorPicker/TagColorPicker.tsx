@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { TAG_COLORS } from "@/features/notes/constants";
 
 import type { TagColorPickerProps } from "./types";
@@ -19,7 +20,10 @@ function TagColorPicker(props: TagColorPickerProps) {
           aria-label={color}
           disabled={disabled}
           onClick={() => onChange(color)}
-          className={`tag-color-picker-dot ${current === color ? "selected" : ""}`}
+          className={clsx(
+            "tag-color-picker-dot",
+            current === color && "selected",
+          )}
           style={{ backgroundColor: color }}
         />
       ))}

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { Field } from "@/shared/components/molecules/Field";
 import type { InputControlProps } from "./types";
 
@@ -31,7 +32,7 @@ function InputControl(props: InputControlProps) {
           type={type}
           aria-describedby={helperId}
           aria-invalid={helperText ? true : undefined}
-          className={`field-control ${className}`}
+          className={clsx("field-control", className)}
           {...rest}
         />
       )}

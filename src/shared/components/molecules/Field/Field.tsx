@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { FieldProps } from "./types";
 import "./styles.css";
 
@@ -16,7 +17,7 @@ function Field(props: FieldProps) {
   const helperId = id && helperText ? `${id}-helper` : undefined;
 
   return (
-    <div className={`field ${className}`}>
+    <div className={clsx("field", className)}>
       {label ? (
         <label htmlFor={id} className="field-label">
           {label}
@@ -32,7 +33,10 @@ function Field(props: FieldProps) {
         ) : null}
       </div>
       {helperText ? (
-        <p id={helperId} className={`field-helper-text ${helperTextClassName}`}>
+        <p
+          id={helperId}
+          className={clsx("field-helper-text", helperTextClassName)}
+        >
           {helperText}
         </p>
       ) : null}
