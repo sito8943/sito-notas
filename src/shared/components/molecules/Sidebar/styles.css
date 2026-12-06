@@ -20,7 +20,7 @@
 
 /* Same height as the top bar of the page, so both share one line */
 .sidebar-brand {
-  @apply flex h-app-header min-w-0 shrink-0 items-center gap-3;
+  @apply flex h-app-header min-w-0 shrink-0 items-center gap-3 pl-px;
 }
 
 .sidebar.open .sidebar-brand {

@@ -1,7 +1,7 @@
 @reference "@/styles/global.css";
 
 .sidebar-item {
-  @apply relative flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-text-muted transition-colors hover:bg-base-dark hover:text-text;
+  @apply relative flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-sm text-text-muted transition-colors hover:bg-base-dark hover:text-text;
 }
 
 .sidebar-item.collapsed {
