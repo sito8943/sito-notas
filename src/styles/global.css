@@ -110,6 +110,8 @@
 /* Point @sito/ui at the palette. Declared on the root element, so the
    .dark overrides above are already applied when these resolve. */
 :root {
+  /* No pills: @sito/ui buttons get the control radius */
+  --sito-ui-radius-pill: var(--radius-lg);
   --sito-ui-color-text: var(--color-text);
   --sito-ui-color-text-muted: var(--color-text-muted);
   --sito-ui-color-surface: var(--color-base-light);
@@ -240,40 +242,12 @@
   box-shadow: 0px 0px 10px 0px #00000052;
 }
 
-.card-divider {
-  border-radius: 100%;
-  @apply border-dark-light;
-}
-
-.card-overflow-background {
-  left: 0;
-  bottom: 0;
-  position: absolute;
-  width: 100%;
-  height: 50px;
-  border-radius: 10px 10px 10px 10px;
-  /* Fades the note preview into the card surface (flips with .dark) */
-  background-image: linear-gradient(
-    0deg,
-    var(--color-light-default) 50%,
-    transparent
-  );
-}
-
-.dark .card-overflow-background {
-  background-image: linear-gradient(
-    0deg,
-    var(--color-dark-default) 50%,
-    transparent
-  );
-}
 .skeleton-box {
   display: inline-block;
   position: relative;
   overflow: hidden;
-  border-radius: 100px;
   opacity: 0.6;
-  @apply bg-light-light dark:bg-dark-light;
+  @apply rounded-lg bg-light-light dark:bg-dark-light;
 }
 
 .skeleton-box::after {
