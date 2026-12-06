@@ -17,5 +17,5 @@
 }
 
 .fab.bottom-right {
-  @apply bottom-5 right-5;
+  @apply right-5 bottom-5;
 }

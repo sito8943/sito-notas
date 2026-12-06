@@ -5,7 +5,7 @@
 }
 
 .select-trigger {
-  @apply flex w-full items-center gap-2 rounded-lg border border-border bg-base-light px-3 py-2 text-sm text-text outline-none transition-colors;
+  @apply flex w-full items-center gap-2 rounded-lg border border-border bg-base-light px-3 py-2 text-sm text-text transition-colors outline-none;
   @apply hover:bg-base-dark focus-visible:border-text-muted disabled:opacity-50 aria-expanded:border-text-muted;
 }
 

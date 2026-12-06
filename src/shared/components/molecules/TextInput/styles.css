@@ -9,7 +9,7 @@
 }
 
 .text-input {
-  @apply block w-full appearance-none rounded-lg border-2 bg-transparent py-2.5 pl-3 pr-3 text-sm outline-none transition-colors;
+  @apply block w-full appearance-none rounded-lg border-2 bg-transparent py-2.5 pr-3 pl-3 text-sm transition-colors outline-none;
   /* Derived from the text color so it keeps contrast in light and dark */
   border-color: color-mix(in srgb, var(--sito-ui-color-text) 22%, transparent);
   color: var(--sito-ui-color-text);
@@ -32,7 +32,7 @@
 }
 
 .text-input-label {
-  @apply pointer-events-none absolute left-3 top-3 origin-[0] text-sm font-normal transition-transform duration-300;
+  @apply pointer-events-none absolute top-3 left-3 origin-[0] text-sm font-normal transition-transform duration-300;
   color: var(--sito-ui-color-text);
 }
 
@@ -43,7 +43,7 @@
 }
 
 .text-input-adornment {
-  @apply absolute right-1 top-1/2 flex -translate-y-1/2 items-center;
+  @apply absolute top-1/2 right-1 flex -translate-y-1/2 items-center;
 }
 
 .text-input-helper-text {

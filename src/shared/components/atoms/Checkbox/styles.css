@@ -9,5 +9,5 @@
 }
 
 .checkbox-label {
-  @apply cursor-pointer select-none text-sm text-(--sito-ui-color-text);
+  @apply cursor-pointer text-sm text-(--sito-ui-color-text) select-none;
 }
