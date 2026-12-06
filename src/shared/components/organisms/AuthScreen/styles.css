@@ -1,7 +1,7 @@
 @reference "@/styles/global.css";
 
 .auth-screen {
-  @apply flex w-full max-w-110 flex-col items-start gap-2 rounded-3xl px-5 py-5;
+  @apply flex w-full max-w-110 flex-col items-start gap-2 rounded-2xl px-5 py-5;
 }
 
 .auth-screen-header {

@@ -18,5 +18,5 @@
 
 /* Email not confirmed yet */
 .account-settings-badge {
-  @apply rounded-full bg-bg-warning px-2 py-0.5 text-xs font-medium text-warning;
+  @apply rounded-lg bg-bg-warning px-2 py-0.5 text-xs font-medium text-warning;
 }

@@ -14,5 +14,5 @@
 
 /* Count in the danger color (notification style), on the icon's corner */
 .bottom-nav-item-badge {
-  @apply absolute top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-bg-error px-1 text-[10px] leading-none font-semibold text-error tabular-nums;
+  @apply absolute top-1 right-0.5 flex h-4 min-w-4 items-center justify-center rounded-md bg-bg-error px-1 text-[10px] leading-none font-semibold text-error tabular-nums;
 }

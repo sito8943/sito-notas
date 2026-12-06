@@ -9,7 +9,7 @@
 }
 
 .field-box {
-  @apply flex w-full items-center gap-2 rounded-3xl bg-light-default dark:bg-dark-default;
+  @apply flex w-full items-center gap-2 rounded-lg bg-light-default dark:bg-dark-default;
 }
 
 .field-adornment-left {
@@ -22,7 +22,7 @@
 
 /* Native control rendered inside .field-box (InputControl, TextareaControl) */
 .field-control {
-  @apply w-full rounded-3xl bg-transparent px-4 py-2 outline-none disabled:opacity-60;
+  @apply w-full rounded-lg bg-transparent px-4 py-2 outline-none disabled:opacity-60;
 }
 
 .field-helper-text {
