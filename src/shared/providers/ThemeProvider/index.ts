@@ -1,5 +1,5 @@
 export { default as ThemeProvider } from "./ThemeProvider";
-export { default as useTheme } from "./useTheme";
-export { ThemeMode } from "./constants";
-export type { ResolvedThemeMode } from "./constants";
-export type { ThemeContextValue, ThemeProviderProps } from "./types";
+export { useTheme } from "@sito/app-core/react";
+export type { ThemeContextValue } from "@sito/app-core/react";
+export { ThemeMode } from "@sito/app-core";
+export type { ResolvedTheme } from "@sito/app-core";

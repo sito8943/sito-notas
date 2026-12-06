@@ -17,16 +17,16 @@ import "./styles.css";
  */
 function SignOut() {
   const { t } = useTranslation();
-  const { logoutUser } = useAccount();
+  const { signOut } = useAccount();
 
   const navigate = useNavigate();
 
   const logic = useCallback(async () => {
-    await logoutUser();
+    await signOut();
     setTimeout(() => {
       navigate(AppRoute.Auth);
     }, 1000);
-  }, [logoutUser, navigate]);
+  }, [signOut, navigate]);
 
   useEffect(() => {
     logic();

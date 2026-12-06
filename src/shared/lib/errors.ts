@@ -1,4 +1,4 @@
-import { isHttpError, NETWORK_ERROR_STATUS } from "@/shared/lib/http";
+import { isHttpError, NETWORK_ERROR_STATUS } from "@sito/app-core";
 
 /**
  * Extracts a readable message from an unknown thrown value

@@ -1,9 +1,6 @@
 import { AuthRouteQueryParam } from "@/shared/routes";
 
-import {
-  RECOVERY_TOKEN_TYPE,
-  type ResetPasswordRequest,
-} from "@/features/auth/services";
+import { RECOVERY_TOKEN_TYPE, type ResetPasswordRequest } from "@sito/app-core";
 
 import { ACCESS_TOKEN_PARAMS } from "./constants";
 

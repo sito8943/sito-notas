@@ -1,4 +1,4 @@
-import { isHttpError } from "@/shared/lib/http";
+import { isHttpError } from "@sito/app-core";
 import { getRequestErrorKey } from "@/shared/lib/errors";
 
 import { SHARE_ERROR_KEYS } from "./constants";

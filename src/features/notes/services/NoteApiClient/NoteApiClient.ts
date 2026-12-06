@@ -1,4 +1,4 @@
-import type { HttpClient } from "@/shared/lib/http";
+import type { HttpClient } from "@sito/app-core";
 
 import type { Note, NoteShare, PublicNote } from "@/features/notes/models";
 
