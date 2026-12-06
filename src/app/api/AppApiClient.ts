@@ -1,8 +1,8 @@
 import config from "@/shared/config";
-import { HttpClient, SessionManager } from "@sito/app-core";
+import { HttpClient, SessionManager, UserApiClient } from "@sito/app-core";
 import { SocketClient, toSocketUrl } from "@/shared/lib/socket";
 
-import { SESSION_STORAGE_KEY, UserApiClient } from "@/features/auth";
+import { SESSION_STORAGE_KEY } from "@/features/auth";
 import { CategoryApiClient, NoteApiClient } from "@/features/notes";
 
 /**

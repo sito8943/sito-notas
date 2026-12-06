@@ -14,7 +14,6 @@ import { AuthScreen } from "@/shared/components/organisms/AuthScreen";
 
 // providers
 import { useAccount } from "@/features/auth/providers/AccountProvider";
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
 
 // utils
 import { getErrorMessage } from "@/shared/lib/errors";
@@ -29,8 +28,7 @@ function SignIn() {
   const { t } = useTranslation();
   const toast = useToast();
 
-  const { logUser } = useAccount();
-  const appApiClient = useAppApiClient();
+  const { signIn } = useAccount();
 
   const {
     register,
@@ -43,7 +41,7 @@ function SignIn() {
 
   const onSubmit = handleSubmit(async ({ email, password, rememberMe }) => {
     try {
-      logUser(await appApiClient.User.signIn(email, password, rememberMe));
+      await signIn(email, password, rememberMe);
     } catch (error) {
       if (isHttpError(error, 401)) {
         setError("password", {

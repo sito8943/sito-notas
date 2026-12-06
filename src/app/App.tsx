@@ -5,7 +5,6 @@ import loadable from "@loadable/component";
 import { useTranslation } from "react-i18next";
 
 // providers
-import { useAccount } from "@/features/auth";
 import { DataChoices, PageUsageTracker } from "@/features/privacy";
 
 // layouts
@@ -47,14 +46,11 @@ function App() {
   const [loaded, setLoaded] = useState(true);
   const { t } = useTranslation();
 
-  const { restoreSession } = useAccount();
-
   useEffect(() => {
-    restoreSession();
     setTimeout(() => {
       setLoaded(false);
     }, 1000);
-  }, [restoreSession]);
+  }, []);
 
   return (
     <Suspense>
