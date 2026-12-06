@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -56,7 +57,7 @@ function TagPicker(props: TagPickerProps) {
       {open ? (
         <div
           id={panelId}
-          className={`tag-picker-panel ${placement}`}
+          className={clsx("tag-picker-panel", placement)}
           style={
             maxHeight === null
               ? undefined

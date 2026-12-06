@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import loadable from "@loadable/component";
@@ -119,14 +120,14 @@ function Notes() {
   return (
     <section className="notes">
       <div
-        className={`notes-syncing ${
-          isSyncing ||
-          isAdding ||
-          removeNote.isPending ||
-          reorderNotes.isPending
-            ? "visible"
-            : ""
-        }`}
+        className={clsx(
+          "notes-syncing",
+          (isSyncing ||
+            isAdding ||
+            removeNote.isPending ||
+            reorderNotes.isPending) &&
+            "visible",
+        )}
       >
         <Syncing />
       </div>
@@ -161,9 +162,11 @@ function Notes() {
         />
       )}
       <div
-        className={`notes-spinner primary ${
-          isLoading || isAdding || removeNote.isPending ? "visible" : ""
-        }`}
+        className={clsx(
+          "notes-spinner",
+          "primary",
+          (isLoading || isAdding || removeNote.isPending) && "visible",
+        )}
       >
         <Spinner />
       </div>

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useMemo, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -91,7 +92,7 @@ function Tags() {
             placeholder={t("_pages:tags.newPlaceholder")}
             aria-label={t("_pages:tags.newLabel")}
             aria-invalid={newNameTaken}
-            className={`tags-form-input ${newNameTaken ? "invalid" : ""}`}
+            className={clsx("tags-form-input", newNameTaken && "invalid")}
           />
           <Button
             type="submit"

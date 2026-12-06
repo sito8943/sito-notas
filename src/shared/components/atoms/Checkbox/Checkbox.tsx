@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useId } from "react";
 
 import type { CheckboxProps } from "./types";
@@ -20,12 +21,12 @@ function Checkbox(props: CheckboxProps) {
   const inputId = id ?? generatedId;
 
   return (
-    <div className={`checkbox ${containerClassName}`}>
+    <div className={clsx("checkbox", containerClassName)}>
       <input
         ref={ref}
         id={inputId}
         type="checkbox"
-        className={`checkbox-input ${className}`}
+        className={clsx("checkbox-input", className)}
         {...rest}
       />
       <label htmlFor={inputId} className="checkbox-label">

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 
 // @sito/ui
@@ -41,7 +42,7 @@ function TrashNote(props: TrashNoteProps) {
               date: formatNoteDate(deletedAt, i18n.language),
             })}
           </span>
-          <span className={`trash-note-purge ${daysLeft <= 3 ? "soon" : ""}`}>
+          <span className={clsx("trash-note-purge", daysLeft <= 3 && "soon")}>
             {daysLeft === 0
               ? t("_pages:trash.purgeToday")
               : t("_pages:trash.purgeIn", { count: daysLeft })}

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState, type ChangeEvent } from "react";
 import type { Editor } from "@tiptap/react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -112,14 +113,14 @@ function Note() {
         editor={editor}
       />
       <div
-        className={`note-syncing ${
-          isLoading ||
-          status === NoteSaveStatus.Saving ||
-          removeNote.isPending ||
-          imageUpload.isUploading
-            ? "visible"
-            : ""
-        }`}
+        className={clsx(
+          "note-syncing",
+          (isLoading ||
+            status === NoteSaveStatus.Saving ||
+            removeNote.isPending ||
+            imageUpload.isUploading) &&
+            "visible",
+        )}
       >
         <Syncing />
       </div>

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { Editor } from "@tiptap/react";
 import { useEditorState } from "@tiptap/react";
 import { useTranslation } from "react-i18next";
@@ -53,7 +54,7 @@ function EditorToolbar({ editor }: EditorToolbarProps) {
           disabled={disabled}
           onClick={() => action.run(current)}
           icon={<FontAwesomeIcon icon={action.icon} />}
-          className={`editor-toolbar-button ${active ? "active" : ""}`}
+          className={clsx("editor-toolbar-button", active && "active")}
         />
       </Tooltip>
     );
@@ -83,7 +84,7 @@ function EditorToolbar({ editor }: EditorToolbarProps) {
             aria-pressed={hasLink}
             onClick={linkDialog.handleOpen}
             icon={<FontAwesomeIcon icon={faLink} />}
-            className={`editor-toolbar-button ${hasLink ? "active" : ""}`}
+            className={clsx("editor-toolbar-button", hasLink && "active")}
           />
         </Tooltip>
         {renderAction(CODE_ACTION, editor)}

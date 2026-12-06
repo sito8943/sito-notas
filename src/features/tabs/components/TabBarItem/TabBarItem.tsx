@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -41,7 +42,7 @@ function TabBarItem(props: TabBarItemProps) {
       ref={ref}
       role="presentation"
       onAuxClick={onAuxClick}
-      className={`tab-bar-item ${active ? "active" : ""}`}
+      className={clsx("tab-bar-item", active && "active")}
     >
       <button
         type="button"

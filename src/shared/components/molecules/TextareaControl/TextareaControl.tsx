@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { Field } from "@/shared/components/molecules/Field";
 import type { TextareaControlProps } from "./types";
 import "./styles.css";
@@ -30,7 +31,7 @@ function TextareaControl(props: TextareaControlProps) {
           id={id}
           aria-describedby={helperId}
           aria-invalid={helperText ? true : undefined}
-          className={`field-control textarea-control ${className}`}
+          className={clsx("field-control", "textarea-control", className)}
           {...rest}
         />
       )}

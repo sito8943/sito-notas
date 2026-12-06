@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useTranslation } from "react-i18next";
 
 // @sito/ui
@@ -59,7 +60,10 @@ function ShareGeneralAccess({ noteId }: ShareGeneralAccessProps) {
         <div className="share-access-row">
           <span
             aria-hidden="true"
-            className={`share-access-icon ${value === GeneralAccess.Public ? "public" : ""}`}
+            className={clsx(
+              "share-access-icon",
+              value === GeneralAccess.Public && "public",
+            )}
           >
             <FontAwesomeIcon icon={current.icon} />
           </span>

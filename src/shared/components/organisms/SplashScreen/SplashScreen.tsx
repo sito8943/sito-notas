@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useEffect, useState } from "react";
 
 // @sito/ui
@@ -24,7 +25,7 @@ function SplashScreen({ visible = true, logo, label }: SplashScreenProps) {
   return (
     <div
       aria-hidden={!visible}
-      className={`splash-screen ${visible ? "" : "exiting"}`}
+      className={clsx("splash-screen", !visible && "exiting")}
     >
       <div className="appear primary">{logo}</div>
       <Spinner label={label} className="splash-screen-spinner primary" />

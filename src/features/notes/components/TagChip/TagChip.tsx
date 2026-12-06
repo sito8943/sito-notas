@@ -1,3 +1,4 @@
+import clsx from "clsx";
 // icons
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
@@ -10,7 +11,7 @@ function TagChip(props: TagChipProps) {
   const { tag, onRemove, removeLabel, className = "" } = props;
 
   return (
-    <span className={`tag-chip ${className}`}>
+    <span className={clsx("tag-chip", className)}>
       <span
         aria-hidden="true"
         className="tag-chip-dot"

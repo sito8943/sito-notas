@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -100,7 +101,10 @@ function ShareNoteDialog(props: ShareNoteDialogProps) {
             placeholder={t("_pages:share.emailPlaceholder")}
             aria-label={t("_pages:share.emailLabel")}
             aria-invalid={addErrorKey !== null}
-            className={`share-note-input ${addErrorKey ? "invalid" : ""}`}
+            className={clsx(
+              "share-note-input",
+              addErrorKey !== null && "invalid",
+            )}
           />
           <SharePermissionSelect
             value={permission}

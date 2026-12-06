@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { NavLink } from "react-router-dom";
 
 import type { SidebarNavItemProps } from "./types";
@@ -22,7 +23,7 @@ function SidebarNavItem(props: SidebarNavItemProps) {
 
   // Collapsed: the label is only reachable through aria-label and title
   const a11y = collapsed ? { "aria-label": label, title: label } : {};
-  const className = `sidebar-item ${collapsed ? "collapsed" : ""}`;
+  const className = clsx("sidebar-item", collapsed && "collapsed");
 
   const handleClick = () => {
     onClick?.();
@@ -31,7 +32,7 @@ function SidebarNavItem(props: SidebarNavItemProps) {
 
   if (disabled)
     return (
-      <span {...a11y} aria-disabled className={`${className} disabled`}>
+      <span {...a11y} aria-disabled className={clsx(className, "disabled")}>
         {content}
       </span>
     );
@@ -43,7 +44,7 @@ function SidebarNavItem(props: SidebarNavItemProps) {
         end={end}
         onClick={handleClick}
         {...a11y}
-        className={({ isActive }) => `${className} ${isActive ? "active" : ""}`}
+        className={({ isActive }) => clsx(className, isActive && "active")}
       >
         {content}
       </NavLink>

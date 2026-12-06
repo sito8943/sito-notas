@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import { useMemo, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -53,7 +54,7 @@ function TagSelector(props: TagSelectorProps) {
   };
 
   return (
-    <div className={`tag-selector ${className}`} onKeyDown={onKeyDown}>
+    <div className={clsx("tag-selector", className)} onKeyDown={onKeyDown}>
       <input
         autoFocus
         value={query}
