@@ -10,6 +10,7 @@ import { useDebounce } from "@/shared/hooks";
 
 // providers
 import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { queryClient } from "@/shared/lib/queryClient";
@@ -40,8 +41,9 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
   const { t } = useTranslation();
   const toast = useToast();
   const noteClient = useNoteClient();
+  const scope = useDataScope();
 
-  const detailKey = getNoteDetailKey(noteId ?? 0);
+  const detailKey = getNoteDetailKey(scope, noteId ?? 0);
 
   const {
     data: note,
@@ -67,15 +69,17 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
   } = useMutation({
     mutationFn: (input: UpdateNoteInput) => noteClient.update(input),
     onSuccess: (_result, input) => {
-      queryClient.setQueryData<Note>(getNoteDetailKey(input.id), (current) =>
-        current
-          ? {
-              ...current,
-              title: input.title,
-              content: input.content,
-              updatedAt: Date.now(),
-            }
-          : current,
+      queryClient.setQueryData<Note>(
+        getNoteDetailKey(scope, input.id),
+        (current) =>
+          current
+            ? {
+                ...current,
+                title: input.title,
+                content: input.content,
+                updatedAt: Date.now(),
+              }
+            : current,
       );
     },
     onError: (mutationError) => {
@@ -100,9 +104,9 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
         .update(pending)
         .then(() =>
           Promise.all(
-            [NoteQueryScope.List, NoteQueryScope.Shared].map((scope) =>
+            [NoteQueryScope.List, NoteQueryScope.Shared].map((queryScope) =>
               queryClient.invalidateQueries({
-                queryKey: [ReactQueryKeys.Notes, scope],
+                queryKey: [ReactQueryKeys.Notes, queryScope],
               }),
             ),
           ),

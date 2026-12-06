@@ -6,7 +6,7 @@ import { useToast } from "@sito/ui";
 
 // providers
 import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { getRequestErrorKey } from "@/shared/lib/errors";
@@ -23,13 +23,12 @@ function useTrash(): UseTrashResult {
   const { t } = useTranslation();
   const toast = useToast();
   const noteClient = useNoteClient();
-  const { account } = useAccount();
-  const userId = account.user?.id;
+  const scope = useDataScope();
 
   const { data, isLoading } = useQuery({
-    queryKey: getTrashKey(userId),
+    queryKey: getTrashKey(scope),
     queryFn: () => noteClient.listTrash(),
-    enabled: userId !== undefined,
+    enabled: scope !== undefined,
   });
 
   const onError = (mutationError: Error) => {

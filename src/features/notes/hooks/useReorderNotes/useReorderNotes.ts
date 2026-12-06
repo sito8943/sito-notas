@@ -11,7 +11,7 @@ import { getNotesListKey } from "@/features/notes/constants";
 
 // providers
 import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // models
 import type { Note } from "@/features/notes/models";
@@ -27,8 +27,8 @@ function useReorderNotes() {
   const { t } = useTranslation();
   const toast = useToast();
   const noteClient = useNoteClient();
-  const { account } = useAccount();
-  const listKey = getNotesListKey(account.user?.id);
+  const scope = useDataScope();
+  const listKey = getNotesListKey(scope);
 
   return useMutation({
     mutationFn: (ids: number[]) => noteClient.reorder(ids),

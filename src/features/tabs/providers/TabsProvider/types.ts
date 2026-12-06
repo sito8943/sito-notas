@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 
+import type { DataScope } from "@/shared/lib/query";
 import type { Tab } from "@/features/tabs/models";
 
 export interface TabsProviderProps {
-  /** Signed-in user: tabs are stored per user; without one they are not kept */
-  userId?: number;
+  /** Whose tabs these are (user id or guest); without one they are not kept */
+  scope?: DataScope;
   children: ReactNode;
 }
 

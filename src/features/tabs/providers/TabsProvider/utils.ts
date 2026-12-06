@@ -1,4 +1,5 @@
 import { fromLocalObject } from "@/shared/lib/storage";
+import type { DataScope } from "@/shared/lib/query";
 import type { Tab, TabsState } from "@/features/tabs/models";
 
 import { MAX_TAB_POSITION, TABS_STORAGE_PREFIX } from "./constants";
@@ -117,11 +118,11 @@ export const getSiblingTab = (state: TabsState, offset: number): Tab => {
 };
 
 /**
- * @param userId - signed-in user
+ * @param scope - signed-in user id or guest
  * @returns localStorage key of that user's tabs
  */
-export const getTabsStorageKey = (userId: number): string =>
-  `${TABS_STORAGE_PREFIX}:${userId}`;
+export const getTabsStorageKey = (scope: DataScope): string =>
+  `${TABS_STORAGE_PREFIX}:${scope}`;
 
 const isTab = (value: unknown): value is Tab =>
   typeof value === "object" &&

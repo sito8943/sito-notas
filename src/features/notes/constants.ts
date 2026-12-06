@@ -1,3 +1,8 @@
+import type { DataScope } from "@/shared/lib/query";
+
+/** Data scope of guest mode (see DataScope) */
+export const GUEST_SCOPE = "guest" satisfies DataScope;
+
 export const ReactQueryKeys = {
   Notes: "notes",
   Tags: "tags",
@@ -15,39 +20,40 @@ export const NoteQueryScope = {
 } as const;
 
 /**
- * @param userId - owner of the list
+ * @param scope - whose notes (user id or guest)
  * @returns query key of the user's note list
  */
-export const getNotesListKey = (userId: number | undefined) =>
-  [ReactQueryKeys.Notes, NoteQueryScope.List, userId] as const;
+export const getNotesListKey = (scope: DataScope | undefined) =>
+  [ReactQueryKeys.Notes, NoteQueryScope.List, scope] as const;
 
 /**
- * @param userId - owner of the trash
+ * @param scope - whose trash (user id or guest)
  * @returns query key of the user's trashed notes
  */
-export const getTrashKey = (userId: number | undefined) =>
-  [ReactQueryKeys.Notes, NoteQueryScope.Trash, userId] as const;
+export const getTrashKey = (scope: DataScope | undefined) =>
+  [ReactQueryKeys.Notes, NoteQueryScope.Trash, scope] as const;
 
 /**
+ * @param scope - whose note (user id or guest); ids repeat across scopes
  * @param id - note id
  * @returns query key of one note
  */
-export const getNoteDetailKey = (id: number) =>
-  [ReactQueryKeys.Notes, NoteQueryScope.Detail, id] as const;
+export const getNoteDetailKey = (scope: DataScope | undefined, id: number) =>
+  [ReactQueryKeys.Notes, NoteQueryScope.Detail, scope, id] as const;
 
 /**
- * @param userId - user the notes are shared with
+ * @param scope - user the notes are shared with
  * @returns query key of the notes shared with the user
  */
-export const getSharedNotesKey = (userId: number | undefined) =>
-  [ReactQueryKeys.Notes, NoteQueryScope.Shared, userId] as const;
+export const getSharedNotesKey = (scope: DataScope | undefined) =>
+  [ReactQueryKeys.Notes, NoteQueryScope.Shared, scope] as const;
 
 /**
- * @param userId - user the notes are shared with
+ * @param scope - user the notes are shared with
  * @returns query key of how many shared notes are new for the user
  */
-export const getUnseenSharedKey = (userId: number | undefined) =>
-  [ReactQueryKeys.Notes, NoteQueryScope.Unseen, userId] as const;
+export const getUnseenSharedKey = (scope: DataScope | undefined) =>
+  [ReactQueryKeys.Notes, NoteQueryScope.Unseen, scope] as const;
 
 /**
  * @param id - note id
@@ -71,11 +77,11 @@ export const getNoteSharesKey = (id: number) =>
   [ReactQueryKeys.Notes, NoteQueryScope.Shares, id] as const;
 
 /**
- * @param userId - owner of the tags
+ * @param scope - whose tags (user id or guest)
  * @returns query key of the user's tags
  */
-export const getTagsKey = (userId: number | undefined) =>
-  [ReactQueryKeys.Tags, userId] as const;
+export const getTagsKey = (scope: DataScope | undefined) =>
+  [ReactQueryKeys.Tags, scope] as const;
 
 /** Tag colors: readable on light and dark surfaces (#RRGGBB for the API) */
 export const TAG_COLORS = [

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 // providers
 import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { getUnseenSharedKey } from "@/features/notes/constants";
@@ -14,13 +14,12 @@ import { getUnseenSharedKey } from "@/features/notes/constants";
  */
 function useUnseenShared(): number {
   const appApiClient = useAppApiClient();
-  const { account } = useAccount();
-  const userId = account.user?.id;
+  const scope = useDataScope();
 
   const { data } = useQuery({
-    queryKey: getUnseenSharedKey(userId),
+    queryKey: getUnseenSharedKey(scope),
     queryFn: () => appApiClient.Note.countUnseenShared(),
-    enabled: userId !== undefined,
+    enabled: typeof scope === "number",
   });
 
   return data ?? 0;

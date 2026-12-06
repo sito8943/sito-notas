@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 // providers
 import { useCategoryClient } from "@/features/notes/hooks/useCategoryClient";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // constants
 import { getTagsKey } from "@/features/notes/constants";
@@ -18,13 +18,12 @@ import { NO_TAGS } from "./constants";
  */
 function useTags(): { tags: NoteCategory[]; isLoading: boolean } {
   const categoryClient = useCategoryClient();
-  const { account } = useAccount();
-  const userId = account.user?.id;
+  const scope = useDataScope();
 
   const { data, isLoading } = useQuery({
-    queryKey: getTagsKey(userId),
+    queryKey: getTagsKey(scope),
     queryFn: () => categoryClient.list(),
-    enabled: userId !== undefined,
+    enabled: scope !== undefined,
   });
 
   return { tags: data ?? NO_TAGS, isLoading };

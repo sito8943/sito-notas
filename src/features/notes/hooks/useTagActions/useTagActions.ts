@@ -10,7 +10,7 @@ import { getTagsKey } from "@/features/notes/constants";
 
 // providers
 import { useCategoryClient } from "@/features/notes/hooks/useCategoryClient";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // models
 import type { NoteCategory } from "@/features/notes/models";
@@ -35,8 +35,8 @@ function useTagActions(): UseTagActionsResult {
   const { t } = useTranslation();
   const toast = useToast();
   const categoryClient = useCategoryClient();
-  const { account } = useAccount();
-  const tagsKey = getTagsKey(account.user?.id);
+  const scope = useDataScope();
+  const tagsKey = getTagsKey(scope);
 
   const snapshot = async () => {
     await queryClient.cancelQueries({ queryKey: tagsKey });

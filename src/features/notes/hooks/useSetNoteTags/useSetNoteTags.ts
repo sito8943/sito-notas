@@ -11,7 +11,7 @@ import { getNoteDetailKey, getNotesListKey } from "@/features/notes/constants";
 
 // providers
 import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // models
 import type { Note } from "@/features/notes/models";
@@ -28,14 +28,14 @@ function useSetNoteTags() {
   const { t } = useTranslation();
   const toast = useToast();
   const noteClient = useNoteClient();
-  const { account } = useAccount();
-  const listKey = getNotesListKey(account.user?.id);
+  const scope = useDataScope();
+  const listKey = getNotesListKey(scope);
 
   return useMutation({
     mutationFn: ({ id, tags }: SetNoteTagsVariables) =>
       noteClient.setTags({ id, tagIds: tags.map((tag) => tag.id) }),
     onMutate: async ({ id, tags }) => {
-      const detailKey = getNoteDetailKey(id);
+      const detailKey = getNoteDetailKey(scope, id);
       await queryClient.cancelQueries({ queryKey: listKey });
       await queryClient.cancelQueries({ queryKey: detailKey });
       const previous = queryClient.getQueryData<Note[]>(listKey);
@@ -51,7 +51,10 @@ function useSetNoteTags() {
     onError: (mutationError, { id }, context) => {
       console.error(mutationError);
       queryClient.setQueryData(listKey, context?.previous);
-      queryClient.setQueryData(getNoteDetailKey(id), context?.previousDetail);
+      queryClient.setQueryData(
+        getNoteDetailKey(scope, id),
+        context?.previousDetail,
+      );
       toast({ message: t(getRequestErrorKey(mutationError)), color: "error" });
     },
   });
