@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 // providers
 import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { getSharedNotesKey } from "@/features/notes/constants";
@@ -15,13 +15,13 @@ import type { UseSharedNotesResult } from "./types";
  */
 function useSharedNotes(): UseSharedNotesResult {
   const appApiClient = useAppApiClient();
-  const { account } = useAccount();
-  const userId = account.user?.id;
+  const scope = useDataScope();
 
   const { data, isLoading, isError } = useQuery({
-    queryKey: getSharedNotesKey(userId),
+    queryKey: getSharedNotesKey(scope),
     queryFn: () => appApiClient.Note.listShared(),
-    enabled: userId !== undefined,
+    // Sharing needs an account: guests have no shared notes
+    enabled: typeof scope === "number",
   });
 
   return { notes: data ?? [], isLoading, isError };

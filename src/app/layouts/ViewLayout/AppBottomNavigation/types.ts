@@ -11,6 +11,8 @@ export interface AppBottomNavigationItemConfig {
   end?: boolean;
   /** Section without page yet: shown but not navigable */
   disabled?: boolean;
+  /** Needs an account: hidden in guest mode */
+  accountOnly?: boolean;
   /** Shows the "new shared notes" count */
   unseenSharedBadge?: boolean;
 }

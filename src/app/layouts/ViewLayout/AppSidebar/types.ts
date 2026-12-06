@@ -11,6 +11,10 @@ export interface AppSidebarItemConfig {
   end?: boolean;
   /** Section without page yet: shown but not navigable */
   disabled?: boolean;
+  /** Needs an account: hidden in guest mode */
+  accountOnly?: boolean;
+  /** Guest mode only (sign in, instead of sign out) */
+  guestOnly?: boolean;
   /** Shows the "new shared notes" count */
   unseenSharedBadge?: boolean;
 }

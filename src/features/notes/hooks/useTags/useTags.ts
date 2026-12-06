@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
-import { useAccount } from "@/features/auth";
+import { useCategoryClient } from "@/features/notes/hooks/useCategoryClient";
+import { useDataScope } from "@/features/auth";
 
 // constants
 import { getTagsKey } from "@/features/notes/constants";
@@ -17,14 +17,13 @@ import { NO_TAGS } from "./constants";
  * @returns tags and loading flag
  */
 function useTags(): { tags: NoteCategory[]; isLoading: boolean } {
-  const appApiClient = useAppApiClient();
-  const { account } = useAccount();
-  const userId = account.user?.id;
+  const categoryClient = useCategoryClient();
+  const scope = useDataScope();
 
   const { data, isLoading } = useQuery({
-    queryKey: getTagsKey(userId),
-    queryFn: () => appApiClient.Category.list(),
-    enabled: userId !== undefined,
+    queryKey: getTagsKey(scope),
+    queryFn: () => categoryClient.list(),
+    enabled: scope !== undefined,
   });
 
   return { tags: data ?? NO_TAGS, isLoading };

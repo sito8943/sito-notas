@@ -16,6 +16,7 @@ import { RemoveNoteDialog } from "@/features/notes/components/RemoveNoteDialog";
 import { NoteHeader } from "@/features/notes/components/NoteHeader";
 import { NoteMeta } from "@/features/notes/components/NoteMeta";
 import { NoteTags } from "@/features/notes/components/NoteTags";
+import { useAccount } from "@/features/auth";
 import { ShareNoteDialog } from "@/features/notes/components/ShareNoteDialog";
 import {
   NoteEditor,
@@ -78,6 +79,7 @@ function Note() {
     setContent,
   });
 
+  const { isGuest } = useAccount();
   const removeDialog = useDialog();
   const [sharing, setSharing] = useState(false);
   const toggleFavorite = useToggleFavorite();
@@ -124,12 +126,16 @@ function Note() {
       >
         <Syncing />
       </div>
-      <ShareNoteDialog
-        note={
-          sharing && note ? { id: note.id, title: displayTitle, content } : null
-        }
-        onClose={() => setSharing(false)}
-      />
+      {isGuest ? null : (
+        <ShareNoteDialog
+          note={
+            sharing && note
+              ? { id: note.id, title: displayTitle, content }
+              : null
+          }
+          onClose={() => setSharing(false)}
+        />
+      )}
       <RemoveNoteDialog
         open={removeDialog.open}
         onConfirm={remove}

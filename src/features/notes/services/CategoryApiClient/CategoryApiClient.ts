@@ -3,13 +3,17 @@ import type { HttpClient } from "@sito/app-core";
 import type { NoteCategory } from "@/features/notes/models";
 
 import { CategoryEndpoint } from "./constants";
-import type { CreateTagInput, UpdateTagInput } from "./types";
+import type {
+  CategoryClientContract,
+  CreateTagInput,
+  UpdateTagInput,
+} from "./types";
 import { toTags } from "./utils";
 
 /**
  * Tags of the signed-in user (the Notes API calls them categories)
  */
-export class CategoryApiClient {
+export class CategoryApiClient implements CategoryClientContract {
   private readonly http: HttpClient;
 
   /** @param http - client bound to the Notes API base URL */

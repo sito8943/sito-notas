@@ -27,16 +27,16 @@ import {
 
 /**
  * Browser-like tabs over the app pages: the tab on screen follows the
- * router, other tabs remember their page. Stored per user.
+ * router, other tabs remember their page. Stored per user (or for the guest).
  */
 function TabsProvider(props: TabsProviderProps) {
-  const { userId, children } = props;
+  const { scope, children } = props;
 
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
   const path = `${pathname}${search}`;
 
-  const storageKey = userId === undefined ? null : getTabsStorageKey(userId);
+  const storageKey = scope === undefined ? null : getTabsStorageKey(scope);
   const [state, setState] = useState(() =>
     restoreTabsState(storageKey ? readStoredTabs(storageKey) : undefined, path),
   );

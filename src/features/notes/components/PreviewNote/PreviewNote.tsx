@@ -31,6 +31,7 @@ import { TagChip } from "@/features/notes/components/TagChip";
 import { CARD_MAX_TAGS } from "@/features/notes/constants";
 
 // hooks
+import { useAccount } from "@/features/auth";
 import { useToggleFavorite } from "@/features/notes/hooks/useToggleFavorite";
 
 import type { PreviewNoteProps } from "./types";
@@ -42,6 +43,7 @@ function PreviewNote(props: PreviewNoteProps) {
 
   const { t, i18n } = useTranslation();
   const toggleFavorite = useToggleFavorite();
+  const { isGuest } = useAccount();
 
   const date = formatNoteDate(updatedAt, i18n.language);
   const shownTags = categories.slice(0, CARD_MAX_TAGS);
@@ -89,15 +91,17 @@ function PreviewNote(props: PreviewNoteProps) {
               icon={<FontAwesomeIcon icon={faTag} />}
             />
           </Tooltip>
-          <Tooltip label={shareLabel}>
-            <IconButton
-              color="primary"
-              size={ICON_BUTTON_SIZES.SM}
-              aria-label={shareLabel}
-              onClick={() => onShare(id)}
-              icon={<FontAwesomeIcon icon={faShareNodes} />}
-            />
-          </Tooltip>
+          {isGuest ? null : (
+            <Tooltip label={shareLabel}>
+              <IconButton
+                color="primary"
+                size={ICON_BUTTON_SIZES.SM}
+                aria-label={shareLabel}
+                onClick={() => onShare(id)}
+                icon={<FontAwesomeIcon icon={faShareNodes} />}
+              />
+            </Tooltip>
+          )}
           <Tooltip label={favoriteLabel}>
             <IconButton
               color="primary"

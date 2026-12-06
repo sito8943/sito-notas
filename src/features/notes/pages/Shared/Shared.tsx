@@ -1,3 +1,4 @@
+import { Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 // icons
@@ -6,6 +7,9 @@ import { faUserGroup } from "@fortawesome/free-solid-svg-icons";
 
 // routes
 import { AppRoute } from "@/shared/routes";
+
+// features
+import { useAccount } from "@/features/auth";
 
 // hooks
 import { useGoBack } from "@/shared/hooks";
@@ -22,9 +26,13 @@ import "./styles.css";
 function Shared() {
   const { t } = useTranslation();
   const goBack = useGoBack(AppRoute.Home);
+  const { isGuest } = useAccount();
   const { notes, isLoading, isError } = useSharedNotes();
   // Opening the page clears the "new" badge
   useMarkSharedSeen();
+
+  // Sharing needs an account
+  if (isGuest) return <Navigate to={AppRoute.Home} replace />;
 
   return (
     <main className="shared">

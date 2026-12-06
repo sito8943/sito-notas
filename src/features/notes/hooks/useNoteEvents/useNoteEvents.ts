@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 // providers
 import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { queryClient } from "@/shared/lib/queryClient";
@@ -26,11 +26,11 @@ import { toNoteEvent, withNoteUpdate, withNoteUpdateInList } from "./utils";
  */
 function useNoteEvents() {
   const appApiClient = useAppApiClient();
-  const { account } = useAccount();
-  const userId = account.user?.id;
+  const scope = useDataScope();
 
   useEffect(() => {
-    if (userId === undefined) return;
+    // The socket needs an account: guests work offline
+    if (typeof scope !== "number") return;
     const socket = appApiClient.Socket;
 
     const unsubscribe = socket.subscribe(NOTE_EVENTS_DESTINATION, (body) => {
@@ -39,22 +39,23 @@ function useNoteEvents() {
 
       if (event.type === NoteEventType.AccessChanged) {
         void queryClient.invalidateQueries({
-          queryKey: getSharedNotesKey(userId),
+          queryKey: getSharedNotesKey(scope),
         });
         void queryClient.invalidateQueries({
-          queryKey: getNoteDetailKey(event.noteId),
+          queryKey: getNoteDetailKey(scope, event.noteId),
         });
         void queryClient.invalidateQueries({
-          queryKey: getUnseenSharedKey(userId),
+          queryKey: getUnseenSharedKey(scope),
         });
         return;
       }
 
-      if (event.editorId === userId) return;
-      queryClient.setQueryData<Note>(getNoteDetailKey(event.noteId), (note) =>
-        withNoteUpdate(note, event),
+      if (event.editorId === scope) return;
+      queryClient.setQueryData<Note>(
+        getNoteDetailKey(scope, event.noteId),
+        (note) => withNoteUpdate(note, event),
       );
-      for (const key of [getNotesListKey(userId), getSharedNotesKey(userId)])
+      for (const key of [getNotesListKey(scope), getSharedNotesKey(scope)])
         queryClient.setQueryData<Note[]>(key, (notes) =>
           withNoteUpdateInList(notes, event),
         );
@@ -65,7 +66,7 @@ function useNoteEvents() {
       unsubscribe();
       socket.stop();
     };
-  }, [appApiClient, userId]);
+  }, [appApiClient, scope]);
 }
 
 export default useNoteEvents;

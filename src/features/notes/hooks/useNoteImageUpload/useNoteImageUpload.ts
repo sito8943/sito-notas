@@ -7,6 +7,7 @@ import { useToast } from "@sito/ui";
 
 // providers
 import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useAccount } from "@/features/auth";
 import { getRequestErrorKey } from "@/shared/lib/errors";
 
 // components
@@ -16,11 +17,13 @@ import type {
   UseNoteImageUploadOptions,
   UseNoteImageUploadResult,
 } from "./types";
+import { GUEST_HINT_INTERVAL_MS } from "./constants";
 import { getNoteImageError, insertText, toMarkdownImage } from "./utils";
 
 /**
  * Uploads images pasted into a note, for the rich editor and the Markdown
- * source. Invalid files and failures are reported with a toast.
+ * source. Invalid files and failures are reported with a toast. Guests cannot
+ * upload: the paste is swallowed and a sign-in hint is shown.
  * @param options - note id and its Markdown source
  * @returns the uploader, the source paste handler and the pending state
  */
@@ -32,6 +35,8 @@ function useNoteImageUpload(
   const { t } = useTranslation();
   const toast = useToast();
   const appApiClient = useAppApiClient();
+  const { isGuest } = useAccount();
+  const lastHintRef = useRef(0);
 
   // Uploads take a while: insert into the latest text
   const contentRef = useRef(content);
@@ -48,6 +53,15 @@ function useNoteImageUpload(
 
   const upload = useCallback(
     async (file: File): Promise<string | null> => {
+      if (isGuest) {
+        // Images live on the server: guests only write text. One hint per paste.
+        const now = Date.now();
+        if (now - lastHintRef.current > GUEST_HINT_INTERVAL_MS) {
+          lastHintRef.current = now;
+          toast({ message: t("_pages:note.guestImages"), color: "warning" });
+        }
+        return null;
+      }
       const error = getNoteImageError(file);
       if (error) {
         toast({ message: t(error), color: "error" });
@@ -61,7 +75,7 @@ function useNoteImageUpload(
         return null;
       }
     },
-    [mutateAsync, toast, t],
+    [isGuest, mutateAsync, toast, t],
   );
 
   const onSourcePaste = useCallback(

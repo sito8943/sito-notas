@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 
 // providers
 import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
-import { useAccount } from "@/features/auth";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { queryClient } from "@/shared/lib/queryClient";
@@ -18,9 +18,9 @@ import { useUnseenShared } from "@/features/notes/hooks/useUnseenShared";
  */
 function useMarkSharedSeen() {
   const appApiClient = useAppApiClient();
-  const { account } = useAccount();
+  const scope = useDataScope();
   const unseen = useUnseenShared();
-  const unseenKey = getUnseenSharedKey(account.user?.id);
+  const unseenKey = getUnseenSharedKey(scope);
 
   const { mutate, isPending } = useMutation({
     mutationFn: () => appApiClient.Note.markSharedSeen(),
@@ -32,8 +32,9 @@ function useMarkSharedSeen() {
   });
 
   useEffect(() => {
-    if (unseen > 0 && !isPending) mutate();
-  }, [unseen, isPending, mutate]);
+    // Guests have no shared notes (and no account to ask)
+    if (typeof scope === "number" && unseen > 0 && !isPending) mutate();
+  }, [scope, unseen, isPending, mutate]);
 }
 
 export default useMarkSharedSeen;

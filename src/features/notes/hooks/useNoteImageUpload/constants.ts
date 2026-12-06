@@ -14,3 +14,6 @@ export const NoteImageError = {
   InvalidType: "_pages:note.image.invalidType",
   TooLarge: "_pages:note.image.tooLarge",
 } as const;
+
+/** Guests are told once per paste (several images arrive in one burst) */
+export const GUEST_HINT_INTERVAL_MS = 1000;

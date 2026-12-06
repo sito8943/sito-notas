@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import { useToast } from "@sito/ui";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
-import { useAccount } from "@/features/auth";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { getRequestErrorKey } from "@/shared/lib/errors";
@@ -22,14 +22,13 @@ import { refreshNoteScopes } from "./utils";
 function useTrash(): UseTrashResult {
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
-  const { account } = useAccount();
-  const userId = account.user?.id;
+  const noteClient = useNoteClient();
+  const scope = useDataScope();
 
   const { data, isLoading } = useQuery({
-    queryKey: getTrashKey(userId),
-    queryFn: () => appApiClient.Note.listTrash(),
-    enabled: userId !== undefined,
+    queryKey: getTrashKey(scope),
+    queryFn: () => noteClient.listTrash(),
+    enabled: scope !== undefined,
   });
 
   const onError = (mutationError: Error) => {
@@ -38,7 +37,7 @@ function useTrash(): UseTrashResult {
   };
 
   const restore = useMutation({
-    mutationFn: (ids: number[]) => appApiClient.Note.restore(ids),
+    mutationFn: (ids: number[]) => noteClient.restore(ids),
     onSuccess: async (_count, ids) => {
       // Restoring changes both lists; deleting only the trash
       await refreshNoteScopes([NoteQueryScope.Trash, NoteQueryScope.List]);
@@ -51,7 +50,7 @@ function useTrash(): UseTrashResult {
   });
 
   const removePermanently = useMutation({
-    mutationFn: (ids: number[]) => appApiClient.Note.removePermanently(ids),
+    mutationFn: (ids: number[]) => noteClient.removePermanently(ids),
     onSuccess: async (_count, ids) => {
       await refreshNoteScopes([NoteQueryScope.Trash]);
       toast({

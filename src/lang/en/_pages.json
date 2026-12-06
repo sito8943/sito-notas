@@ -37,7 +37,8 @@
       "recovery": {
         "question": "Trouble accessing your account?",
         "link": "Recover it here"
-      }
+      },
+      "guest": "Continue as guest"
     },
     "signOut": {
       "title": "Sign Out"
@@ -58,7 +59,8 @@
       "all": "All",
       "favorites": "Favorites"
     },
-    "searchPlaceholder": "Search in titles and content"
+    "searchPlaceholder": "Search in titles and content",
+    "welcomeGuest": "Welcome, guest"
   },
   "settings": {
     "title": "Settings",
@@ -71,7 +73,8 @@
         "title": "Account",
         "username": "Username",
         "email": "Email",
-        "unconfirmed": "Not confirmed"
+        "unconfirmed": "Not confirmed",
+        "guest": "Guest mode: your notes stay in this browser. Sign in to share notes and add images."
       },
       "appearance": {
         "title": "Appearance",
@@ -168,7 +171,8 @@
     "image": {
       "invalidType": "Only JPG, PNG, WebP or GIF images can be pasted",
       "tooLarge": "The image is larger than 5 MB"
-    }
+    },
+    "guestImages": "Sign in to add images"
   },
   "trash": {
     "moveToTrash": "Move to trash",

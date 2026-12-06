@@ -32,6 +32,7 @@ import { AppRoute } from "@/shared/routes";
 import { useGoBack } from "@/shared/hooks";
 
 // components
+import { useAccount } from "@/features/auth";
 import { PageHeader } from "@/shared/components/molecules/PageHeader";
 import {
   NoteEditorMode,
@@ -59,6 +60,7 @@ function NoteHeader(props: NoteHeaderProps) {
 
   const { t } = useTranslation();
   const menu = useContextMenu<null>();
+  const { isGuest } = useAccount();
   const goBack = useGoBack(shared ? AppRoute.Shared : AppRoute.Home);
 
   const isMarkdown = mode === NoteEditorMode.Markdown;
@@ -105,15 +107,17 @@ function NoteHeader(props: NoteHeaderProps) {
                     />
                   </Tooltip>
                 ) : null}
-                <Tooltip label={shareLabel}>
-                  <IconButton
-                    size={ICON_BUTTON_SIZES.SM}
-                    aria-label={shareLabel}
-                    onClick={onShare}
-                    icon={<FontAwesomeIcon icon={faShareNodes} />}
-                    className="note-header-action"
-                  />
-                </Tooltip>
+                {isGuest ? null : (
+                  <Tooltip label={shareLabel}>
+                    <IconButton
+                      size={ICON_BUTTON_SIZES.SM}
+                      aria-label={shareLabel}
+                      onClick={onShare}
+                      icon={<FontAwesomeIcon icon={faShareNodes} />}
+                      className="note-header-action"
+                    />
+                  </Tooltip>
+                )}
                 <Tooltip label={moreLabel} align="end">
                   <IconButton
                     size={ICON_BUTTON_SIZES.SM}

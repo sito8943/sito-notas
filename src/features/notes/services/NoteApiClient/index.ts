@@ -7,6 +7,7 @@ export {
 } from "./utils";
 export type {
   CreateNoteInput,
+  NoteClientContract,
   SetFavoriteInput,
   SetNoteTagsInput,
   SetSharePermissionInput,

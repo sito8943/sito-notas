@@ -9,6 +9,7 @@ import { Sidebar } from "@/shared/components/molecules/Sidebar";
 import { useSidebar } from "@/shared/providers";
 
 // features
+import { useAccount } from "@/features/auth";
 import { useUnseenShared } from "@/features/notes";
 
 import { SIDEBAR_FOOTER_ITEMS, SIDEBAR_ITEMS } from "./constants";
@@ -19,13 +20,17 @@ function AppSidebar() {
   const { t } = useTranslation();
   const { open, toggleOpen } = useSidebar();
 
+  const { isGuest } = useAccount();
   const unseenShared = useUnseenShared();
 
   const items = useMemo(
-    () => toNavItems(SIDEBAR_ITEMS, t, unseenShared),
-    [t, unseenShared],
+    () => toNavItems(SIDEBAR_ITEMS, t, unseenShared, isGuest),
+    [t, unseenShared, isGuest],
   );
-  const footerItems = useMemo(() => toNavItems(SIDEBAR_FOOTER_ITEMS, t), [t]);
+  const footerItems = useMemo(
+    () => toNavItems(SIDEBAR_FOOTER_ITEMS, t, 0, isGuest),
+    [t, isGuest],
+  );
 
   return (
     <Sidebar

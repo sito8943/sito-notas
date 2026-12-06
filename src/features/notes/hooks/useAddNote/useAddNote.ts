@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { useToast } from "@sito/ui";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
 import { getRequestErrorKey } from "@/shared/lib/errors";
 import { useCache } from "@/features/notes/providers/CacheProvider";
 import { useSearch } from "@/features/notes/providers/SearchProvider";
@@ -28,7 +28,7 @@ function useAddNote(options: UseAddNoteOptions = {}) {
 
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
+  const noteClient = useNoteClient();
   const { refresh } = useCache();
   const { categoryId } = useSearch();
   const onNotesList = useMatch(AppRoute.Home) !== null;
@@ -37,7 +37,7 @@ function useAddNote(options: UseAddNoteOptions = {}) {
   return useMutation({
     mutationKey: ADD_NOTE_MUTATION_KEY,
     mutationFn: () =>
-      appApiClient.Note.create({
+      noteClient.create({
         title: t("_pages:home.notes.defaultTitle"),
         content: t("_pages:home.notes.defaultContent"),
         tagIds,

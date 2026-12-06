@@ -13,7 +13,7 @@ import { AppShellTemplate } from "@/shared/components/templates/AppShellTemplate
 import { useScrollReset } from "@/shared/hooks";
 
 // features
-import { useAccount } from "@/features/auth";
+import { useAccount, useDataScope } from "@/features/auth";
 import { TabBar, TabsProvider } from "@/features/tabs";
 import { useCache, useNewNoteShortcut, useNoteEvents } from "@/features/notes";
 
@@ -24,7 +24,7 @@ import { NavbarBrand } from "./NavbarBrand";
 import { PAGE_HEADER_ROUTES } from "./constants";
 
 /**
- * Signed-in layout: requires an account and keeps notes fresh per route
+ * Signed-in layout: requires an account (or guest mode) and keeps notes fresh per route
  * and live (socket events)
  */
 function ViewLayout() {
@@ -32,7 +32,8 @@ function ViewLayout() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
-  const { account } = useAccount();
+  const { hasAccess } = useAccount();
+  const scope = useDataScope();
   const { refresh } = useCache();
 
   // Inner pages bring their own top bar (back + breadcrumb)
@@ -44,17 +45,17 @@ function ViewLayout() {
   useNoteEvents();
   useNewNoteShortcut();
 
-  // Signed out (sign-out, failed refresh, other tab): back to sign-in
+  // No account and not a guest (sign-out, failed refresh, other tab): back to sign-in
   useEffect(() => {
-    if (!account.user) navigate(AppRoute.Auth);
-  }, [account.user, navigate]);
+    if (!hasAccess) navigate(AppRoute.Auth);
+  }, [hasAccess, navigate]);
 
   useEffect(() => {
     refresh();
   }, [pathname, refresh]);
 
   return (
-    <TabsProvider key={account.user?.id} userId={account.user?.id}>
+    <TabsProvider key={scope} scope={scope}>
       <AppShellTemplate
         tabBar={<TabBar />}
         sidebar={<AppSidebar />}

@@ -1,5 +1,6 @@
 import {
   faArrowRightFromBracket,
+  faArrowRightToBracket,
   faCalendar,
   faGear,
   faHouse,
@@ -38,6 +39,7 @@ export const SIDEBAR_ITEMS: AppSidebarItemConfig[] = [
     labelKey: "_pages:routes.shared",
     icon: faUserGroup,
     route: AppRoute.Shared,
+    accountOnly: true,
     unseenSharedBadge: true,
   },
   {
@@ -60,5 +62,14 @@ export const SIDEBAR_FOOTER_ITEMS: AppSidebarItemConfig[] = [
     labelKey: "_pages:routes.signOut",
     icon: faArrowRightFromBracket,
     route: AppRoute.SignOut,
+    accountOnly: true,
+  },
+  {
+    // The sign-out route also leaves guest mode, then lands on the sign-in page
+    id: "signIn",
+    labelKey: "_pages:routes.signIn",
+    icon: faArrowRightToBracket,
+    route: AppRoute.SignOut,
+    guestOnly: true,
   },
 ];

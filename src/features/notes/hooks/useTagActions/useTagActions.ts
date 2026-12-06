@@ -9,8 +9,8 @@ import { queryClient } from "@/shared/lib/queryClient";
 import { getTagsKey } from "@/features/notes/constants";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
-import { useAccount } from "@/features/auth";
+import { useCategoryClient } from "@/features/notes/hooks/useCategoryClient";
+import { useDataScope } from "@/features/auth";
 
 // models
 import type { NoteCategory } from "@/features/notes/models";
@@ -34,9 +34,9 @@ import {
 function useTagActions(): UseTagActionsResult {
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
-  const { account } = useAccount();
-  const tagsKey = getTagsKey(account.user?.id);
+  const categoryClient = useCategoryClient();
+  const scope = useDataScope();
+  const tagsKey = getTagsKey(scope);
 
   const snapshot = async () => {
     await queryClient.cancelQueries({ queryKey: tagsKey });
@@ -54,7 +54,7 @@ function useTagActions(): UseTagActionsResult {
   };
 
   const create = useMutation({
-    mutationFn: (input: CreateTagInput) => appApiClient.Category.create(input),
+    mutationFn: (input: CreateTagInput) => categoryClient.create(input),
     onSuccess: (id, input) => {
       changeTags(tagsKey, (tags) => [...tags, { id, ...input }]);
       // Not awaited: callers' onSuccess (clear the input, add the tag to
@@ -66,7 +66,7 @@ function useTagActions(): UseTagActionsResult {
   });
 
   const update = useMutation({
-    mutationFn: (input: UpdateTagInput) => appApiClient.Category.update(input),
+    mutationFn: (input: UpdateTagInput) => categoryClient.update(input),
     onMutate: async (input) => {
       const context = await snapshot();
       changeTags(tagsKey, (tags) =>
@@ -79,7 +79,7 @@ function useTagActions(): UseTagActionsResult {
   });
 
   const remove = useMutation({
-    mutationFn: (ids: number[]) => appApiClient.Category.removePermanently(ids),
+    mutationFn: (ids: number[]) => categoryClient.removePermanently(ids),
     onMutate: async (ids) => {
       const context = await snapshot();
       changeTags(tagsKey, (tags) =>

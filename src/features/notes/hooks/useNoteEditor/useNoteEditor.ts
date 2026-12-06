@@ -9,7 +9,8 @@ import { useToast } from "@sito/ui";
 import { useDebounce } from "@/shared/hooks";
 
 // providers
-import { useAppApiClient } from "@/shared/providers/ApiClientProvider";
+import { useNoteClient } from "@/features/notes/hooks/useNoteClient";
+import { useDataScope } from "@/features/auth";
 
 // utils
 import { queryClient } from "@/shared/lib/queryClient";
@@ -39,9 +40,10 @@ import type {
 function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
   const { t } = useTranslation();
   const toast = useToast();
-  const appApiClient = useAppApiClient();
+  const noteClient = useNoteClient();
+  const scope = useDataScope();
 
-  const detailKey = getNoteDetailKey(noteId ?? 0);
+  const detailKey = getNoteDetailKey(scope, noteId ?? 0);
 
   const {
     data: note,
@@ -49,7 +51,7 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
     isError,
   } = useQuery({
     queryKey: detailKey,
-    queryFn: () => appApiClient.Note.getById(noteId ?? 0),
+    queryFn: () => noteClient.getById(noteId ?? 0),
     enabled: noteId !== undefined,
   });
 
@@ -65,17 +67,19 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
     isError: saveFailed,
     isSuccess,
   } = useMutation({
-    mutationFn: (input: UpdateNoteInput) => appApiClient.Note.update(input),
+    mutationFn: (input: UpdateNoteInput) => noteClient.update(input),
     onSuccess: (_result, input) => {
-      queryClient.setQueryData<Note>(getNoteDetailKey(input.id), (current) =>
-        current
-          ? {
-              ...current,
-              title: input.title,
-              content: input.content,
-              updatedAt: Date.now(),
-            }
-          : current,
+      queryClient.setQueryData<Note>(
+        getNoteDetailKey(scope, input.id),
+        (current) =>
+          current
+            ? {
+                ...current,
+                title: input.title,
+                content: input.content,
+                updatedAt: Date.now(),
+              }
+            : current,
       );
     },
     onError: (mutationError) => {
@@ -96,19 +100,20 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
       const pending = pendingRef.current;
       if (!pending) return;
       pendingRef.current = null;
-      appApiClient.Note.update(pending)
+      noteClient
+        .update(pending)
         .then(() =>
           Promise.all(
-            [NoteQueryScope.List, NoteQueryScope.Shared].map((scope) =>
+            [NoteQueryScope.List, NoteQueryScope.Shared].map((queryScope) =>
               queryClient.invalidateQueries({
-                queryKey: [ReactQueryKeys.Notes, scope],
+                queryKey: [ReactQueryKeys.Notes, queryScope],
               }),
             ),
           ),
         )
         .catch((flushError: unknown) => console.error(flushError));
     },
-    [appApiClient],
+    [noteClient],
   );
 
   // A save from someone else replaced the note: show it unless there are

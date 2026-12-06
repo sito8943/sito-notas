@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 // @sito/ui
 import { Button, useToast } from "@sito/ui";
@@ -15,6 +15,9 @@ import { AuthScreen } from "@/shared/components/organisms/AuthScreen";
 // providers
 import { useAccount } from "@/features/auth/providers/AccountProvider";
 
+// features
+import { useTrackFeature } from "@/features/privacy";
+
 // utils
 import { getErrorMessage } from "@/shared/lib/errors";
 import { isHttpError, NETWORK_ERROR_STATUS } from "@sito/app-core";
@@ -28,7 +31,10 @@ function SignIn() {
   const { t } = useTranslation();
   const toast = useToast();
 
-  const { signIn } = useAccount();
+  const navigate = useNavigate();
+  const track = useTrackFeature();
+
+  const { signIn, continueAsGuest } = useAccount();
 
   const {
     register,
@@ -67,6 +73,12 @@ function SignIn() {
     }
   });
 
+  const onContinueAsGuest = () => {
+    track("auth.continue_as_guest");
+    continueAsGuest();
+    navigate(AppRoute.Home);
+  };
+
   return (
     <AuthScreen
       title={t("_pages:auth.signIn.title")}
@@ -81,15 +93,25 @@ function SignIn() {
         </p>
       }
       actions={
-        <Button
-          type="submit"
-          variant="submit"
-          color="primary"
-          loading={isSubmitting}
-          className="sign-in-submit"
-        >
-          {t("_pages:auth.signIn.submit")}
-        </Button>
+        <>
+          <Button
+            type="submit"
+            variant="submit"
+            color="primary"
+            loading={isSubmitting}
+            className="sign-in-submit"
+          >
+            {t("_pages:auth.signIn.submit")}
+          </Button>
+          <Button
+            type="button"
+            variant="outlined"
+            disabled={isSubmitting}
+            onClick={onContinueAsGuest}
+          >
+            {t("_pages:auth.signIn.guest")}
+          </Button>
+        </>
       }
     >
       <TextInput
