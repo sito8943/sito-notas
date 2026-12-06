@@ -35,6 +35,7 @@ import { RemoveNoteDialog } from "@/features/notes/components/RemoveNoteDialog";
 import { NotesGrid } from "@/features/notes/components/NotesGrid";
 import { NoteContextMenu } from "@/features/notes/components/NoteContextMenu";
 import { NoteTagsDialog } from "@/features/notes/components/NoteTagsDialog";
+import { useAccount } from "@/features/auth";
 import { ShareNoteDialog } from "@/features/notes/components/ShareNoteDialog";
 
 // models
@@ -113,6 +114,7 @@ function Notes() {
     [],
   );
 
+  const { isGuest } = useAccount();
   const addNote = useAddNote();
   // Any add button (this FAB or the mobile bottom navigation)
   const isAdding = useIsMutating({ mutationKey: ADD_NOTE_MUTATION_KEY }) > 0;
@@ -180,7 +182,12 @@ function Notes() {
         onDelete={setToRemove}
       />
       <NoteTagsDialog note={tagNote} onClose={() => setTagNoteId(null)} />
-      <ShareNoteDialog note={shareNote} onClose={() => setShareNoteId(null)} />
+      {isGuest ? null : (
+        <ShareNoteDialog
+          note={shareNote}
+          onClose={() => setShareNoteId(null)}
+        />
+      )}
       <RemoveNoteDialog
         open={toRemove !== null}
         onConfirm={() => toRemove !== null && removeNote.mutate(toRemove)}

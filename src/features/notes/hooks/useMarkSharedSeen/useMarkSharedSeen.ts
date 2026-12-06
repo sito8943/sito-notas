@@ -32,8 +32,9 @@ function useMarkSharedSeen() {
   });
 
   useEffect(() => {
-    if (unseen > 0 && !isPending) mutate();
-  }, [unseen, isPending, mutate]);
+    // Guests have no shared notes (and no account to ask)
+    if (typeof scope === "number" && unseen > 0 && !isPending) mutate();
+  }, [scope, unseen, isPending, mutate]);
 }
 
 export default useMarkSharedSeen;

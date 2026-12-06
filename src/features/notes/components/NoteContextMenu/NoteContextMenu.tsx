@@ -19,6 +19,7 @@ import { faHeart } from "@fortawesome/free-regular-svg-icons";
 import { getNoteRoute } from "@/shared/routes";
 
 // hooks
+import { useAccount } from "@/features/auth";
 import { useToggleFavorite } from "@/features/notes/hooks/useToggleFavorite";
 
 import type { NoteContextMenuProps } from "./types";
@@ -34,6 +35,7 @@ function NoteContextMenu(props: NoteContextMenuProps) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const toggleFavorite = useToggleFavorite();
+  const { isGuest } = useAccount();
 
   const choose = (action: () => void) => () => {
     action();
@@ -57,12 +59,14 @@ function NoteContextMenu(props: NoteContextMenuProps) {
           >
             {t("_pages:note.open")}
           </ContextMenuItem>
-          <ContextMenuItem
-            leading={<FontAwesomeIcon icon={faShareNodes} />}
-            onClick={choose(() => onShare(note))}
-          >
-            {t("_accessibility:ariaLabels.share")}
-          </ContextMenuItem>
+          {isGuest ? null : (
+            <ContextMenuItem
+              leading={<FontAwesomeIcon icon={faShareNodes} />}
+              onClick={choose(() => onShare(note))}
+            >
+              {t("_accessibility:ariaLabels.share")}
+            </ContextMenuItem>
+          )}
           <ContextMenuItem
             leading={
               <FontAwesomeIcon icon={note.favorite ? faHeartSolid : faHeart} />

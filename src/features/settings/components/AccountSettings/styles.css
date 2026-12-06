@@ -20,3 +20,7 @@
 .account-settings-badge {
   @apply rounded-lg bg-bg-warning px-2 py-0.5 text-xs font-medium text-warning;
 }
+
+.account-settings-guest {
+  @apply text-sm text-text-muted;
+}

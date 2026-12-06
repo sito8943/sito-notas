@@ -22,13 +22,15 @@ import "./styles.css";
 function NavbarBrand() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const { account } = useAccount();
+  const { account, isGuest } = useAccount();
 
   if (pathname === AppRoute.Home)
     return (
       <div className="navbar-user">
         <h1 className="navbar-user-welcome">
-          {t("_pages:home.welcome", { user: account.user?.username })}
+          {isGuest
+            ? t("_pages:home.welcomeGuest")
+            : t("_pages:home.welcome", { user: account.user?.username })}
         </h1>
       </div>
     );

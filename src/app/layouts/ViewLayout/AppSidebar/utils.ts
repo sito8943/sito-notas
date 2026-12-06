@@ -10,15 +10,20 @@ import type { AppSidebarItemConfig } from "./types";
  * @param items - sidebar config
  * @param t - translator
  * @param unseenShared - new shared notes, for the item that shows them
+ * @param isGuest - guest mode: account-only items are left out, guest-only ones shown
  * @returns items ready for the Sidebar molecule
  */
 export const toNavItems = (
   items: AppSidebarItemConfig[],
   t: TFunction,
   unseenShared = 0,
+  isGuest = false,
 ): SidebarNavItemData[] =>
-  items.map(
-    ({ id, labelKey, icon, route, end, disabled, unseenSharedBadge }) => ({
+  items
+    .filter(({ accountOnly, guestOnly }) =>
+      isGuest ? !accountOnly : !guestOnly,
+    )
+    .map(({ id, labelKey, icon, route, end, disabled, unseenSharedBadge }) => ({
       id,
       label: t(labelKey),
       icon: createElement(FontAwesomeIcon, { icon }),
@@ -26,5 +31,4 @@ export const toNavItems = (
       end,
       disabled,
       ...(unseenSharedBadge ? { badge: unseenShared } : {}),
-    }),
-  );
+    }));

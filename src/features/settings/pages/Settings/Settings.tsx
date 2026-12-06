@@ -9,6 +9,9 @@ import { useGoBack } from "@/shared/hooks";
 // components
 import { PageHeader } from "@/shared/components/molecules/PageHeader";
 
+// features
+import { useAccount } from "@/features/auth";
+
 // sections
 import { AccountSettings } from "@/features/settings/components/AccountSettings";
 import { AppearanceSettings } from "@/features/settings/components/AppearanceSettings";
@@ -23,6 +26,7 @@ import "./styles.css";
 function Settings() {
   const { t } = useTranslation();
   const goBack = useGoBack(AppRoute.Home);
+  const { isGuest } = useAccount();
 
   return (
     <main className="settings">
@@ -40,7 +44,7 @@ function Settings() {
         <div className="settings-grid">
           <div className="settings-column">
             <AccountSettings />
-            <Password />
+            {isGuest ? null : <Password />}
           </div>
           <div className="settings-column">
             <AppearanceSettings />
