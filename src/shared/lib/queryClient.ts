@@ -1,9 +1,3 @@
-import { QueryClient } from "@tanstack/react-query";
+import { createQueryClient } from "@sito/app-core/react";
 
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      refetchOnWindowFocus: false, // default: true
-    },
-  },
-});
+export const queryClient = createQueryClient();
