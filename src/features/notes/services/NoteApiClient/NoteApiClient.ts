@@ -16,6 +16,7 @@ import {
 } from "./constants";
 import type {
   CreateNoteInput,
+  NoteClientContract,
   SetFavoriteInput,
   SetNoteTagsInput,
   SetSharePermissionInput,
@@ -39,7 +40,7 @@ import {
 /**
  * Notes API client (notes of the signed-in user)
  */
-export class NoteApiClient {
+export class NoteApiClient implements NoteClientContract {
   private readonly http: HttpClient;
 
   /** @param http - client bound to the Notes API base URL */
