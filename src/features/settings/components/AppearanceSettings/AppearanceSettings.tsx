@@ -10,6 +10,12 @@ import { ThemeMode, useTheme } from "@/shared/providers/ThemeProvider";
 // features
 import { SettingsSection } from "@/features/settings/components/SettingsSection";
 
+const THEME_MODE_ORDER = [
+  ThemeMode.Dark,
+  ThemeMode.Light,
+  ThemeMode.System,
+] as const;
+
 /** Appearance section: light, dark or the device theme */
 function AppearanceSettings() {
   const { t } = useTranslation();
@@ -17,7 +23,7 @@ function AppearanceSettings() {
 
   const options = useMemo(
     () =>
-      Object.values(ThemeMode).map((value) => ({
+      THEME_MODE_ORDER.map((value) => ({
         value,
         label: t(`_pages:settings.sections.appearance.values.${value}`),
       })),

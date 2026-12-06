@@ -16,9 +16,9 @@ function ThemeToggle(props: ThemeToggleProps) {
   const { color = "primary", size, tooltipSide = "bottom", className } = props;
 
   const { t } = useTranslation();
-  const { resolvedMode, toggleMode } = useTheme();
+  const { resolved, toggle } = useTheme();
 
-  const isDark = resolvedMode === ThemeMode.Dark;
+  const isDark = resolved === ThemeMode.Dark;
   const label = isDark
     ? t("_accessibility:ariaLabels.lightMode")
     : t("_accessibility:ariaLabels.darkMode");
@@ -29,7 +29,7 @@ function ThemeToggle(props: ThemeToggleProps) {
         color={color}
         size={size}
         aria-label={label}
-        onClick={toggleMode}
+        onClick={toggle}
         icon={<FontAwesomeIcon icon={isDark ? faSun : faMoon} />}
         className={className}
       />
