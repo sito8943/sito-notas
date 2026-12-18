@@ -35,6 +35,7 @@ import { Syncing } from "@/shared/components/atoms/Syncing";
 import { SyncFailed } from "@/shared/components/atoms/SyncFailed";
 import { RemoveNoteDialog } from "@/features/notes/components/RemoveNoteDialog";
 import { NotesGrid } from "@/features/notes/components/NotesGrid";
+import { NotesSkeleton } from "@/features/notes/components/NotesSkeleton";
 import { NotesEmpty } from "@/features/notes/components/NotesEmpty";
 import { NoteContextMenu } from "@/features/notes/components/NoteContextMenu";
 import { NoteTagsDialog } from "@/features/notes/components/NoteTagsDialog";
@@ -180,11 +181,7 @@ function Notes() {
         className="notes-fab"
       />
       {isLoading ? (
-        <div className="notes-skeletons">
-          {[1, 2, 3, 4, 5].map((skeleton) => (
-            <div key={skeleton} className="notes-skeleton skeleton-box" />
-          ))}
-        </div>
+        <NotesSkeleton label={t("_accessibility:loadError.loadingNotes")} />
       ) : !cache ? (
         // Never "empty": a failed load says so and offers Retry
         isError ? (

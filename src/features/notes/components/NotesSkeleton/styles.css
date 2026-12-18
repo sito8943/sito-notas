@@ -1,0 +1,15 @@
+@reference "@/styles/global.css";
+
+/* Same flex columns and gaps as NotesGrid, so nothing jumps when notes arrive */
+.notes-skeleton-grid {
+  @apply flex items-start gap-5;
+}
+
+.notes-skeleton-column {
+  @apply flex min-w-0 flex-1 flex-col;
+}
+
+/* Combined with the global .skeleton-box helper */
+.notes-skeleton-card {
+  @apply mb-5 w-full rounded-xl!;
+}

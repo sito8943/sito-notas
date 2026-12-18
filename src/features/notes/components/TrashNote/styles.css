@@ -6,7 +6,7 @@
 }
 
 .trash-note-title {
-  @apply wrap-anywhere text-text;
+  @apply line-clamp-2 wrap-anywhere text-text;
   font-size: 1rem;
   line-height: 1.375;
 }

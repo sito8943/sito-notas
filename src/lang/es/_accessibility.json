@@ -129,6 +129,7 @@
     "sharedFailed": "No se pudieron cargar las notas compartidas.",
     "noteFailed": "No se pudo cargar esta nota.",
     "refreshFailed": "No se pudo actualizar. Se muestra lo cargado antes.",
-    "syncFailed": "No está al día. Haz clic para reintentar."
+    "syncFailed": "No está al día. Haz clic para reintentar.",
+    "loadingNotes": "Cargando notas"
   }
 }

@@ -57,6 +57,7 @@ vi.mock("@/features/notes/components/ShareNoteDialog", () => ({
 vi.mock("@/features/notes/components/RemoveNoteDialog", () => ({
   RemoveNoteDialog: () => null,
 }));
+vi.mock("@/shared/hooks", () => ({ useMediaColumns: () => 2 }));
 vi.mock("@/shared/components/atoms/FAB", () => ({ FAB: () => null }));
 
 const renderNotes = () =>
