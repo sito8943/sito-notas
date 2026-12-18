@@ -305,5 +305,20 @@
     "label": "Open tabs",
     "new": "New note in a new tab",
     "close": "Close {{title}}"
+  },
+  "guestMigration": {
+    "title": "Move your guest data?",
+    "question": "Move {{items}} to your account?",
+    "notes_one": "{{count}} note",
+    "notes_other": "{{count}} notes",
+    "tags_one": "{{count}} tag",
+    "tags_other": "{{count}} tags",
+    "both": "{{notes}} and {{tags}}",
+    "accept": "Move",
+    "keep": "Keep on this device",
+    "retry": "Retry",
+    "progress": "Moving {{done}} of {{total}}",
+    "failed_one": "{{count}} item could not be moved. It stays on this device.",
+    "failed_other": "{{count}} items could not be moved. They stay on this device."
   }
 }

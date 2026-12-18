@@ -312,5 +312,20 @@
     "label": "Pestañas abiertas",
     "new": "Nota nueva en otra pestaña",
     "close": "Cerrar {{title}}"
+  },
+  "guestMigration": {
+    "title": "¿Pasar tus datos de invitado?",
+    "question": "¿Pasar {{items}} a tu cuenta?",
+    "notes_one": "{{count}} nota",
+    "notes_other": "{{count}} notas",
+    "tags_one": "{{count}} etiqueta",
+    "tags_other": "{{count}} etiquetas",
+    "both": "{{notes}} y {{tags}}",
+    "accept": "Pasar",
+    "keep": "Dejar en este dispositivo",
+    "retry": "Reintentar",
+    "progress": "Pasando {{done}} de {{total}}",
+    "failed_one": "No se pudo pasar {{count}} elemento. Se queda en este dispositivo.",
+    "failed_other": "No se pudieron pasar {{count}} elementos. Se quedan en este dispositivo."
   }
 }

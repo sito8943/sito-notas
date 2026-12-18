@@ -15,7 +15,12 @@ import { useScrollReset } from "@/shared/hooks";
 // features
 import { useAccount, useDataScope } from "@/features/auth";
 import { TabBar, TabsProvider } from "@/features/tabs";
-import { useCache, useNewNoteShortcut, useNoteEvents } from "@/features/notes";
+import {
+  GuestMigrationDialog,
+  useCache,
+  useNewNoteShortcut,
+  useNoteEvents,
+} from "@/features/notes";
 
 import { AppBottomNavigation } from "./AppBottomNavigation";
 import { AppSidebar } from "./AppSidebar";
@@ -69,6 +74,7 @@ function ViewLayout() {
           <Outlet />
         </ErrorHandler>
       </AppShellTemplate>
+      <GuestMigrationDialog />
     </TabsProvider>
   );
 }
