@@ -42,6 +42,7 @@ function SignIn() {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<SignInForm>({
+    mode: "onBlur",
     defaultValues: { email: "", password: "", rememberMe: true },
   });
 
