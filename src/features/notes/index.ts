@@ -15,3 +15,4 @@ export * from "./hooks/useNewNoteShortcut";
 export * from "./hooks/useToggleFavorite";
 export { useNoteEvents } from "./hooks/useNoteEvents";
 export { useUnseenShared } from "./hooks/useUnseenShared";
+export { GuestMigrationDialog } from "./components/GuestMigrationDialog";
