@@ -167,7 +167,7 @@ function NoteHeader(props: NoteHeaderProps) {
                   <ContextMenuItem
                     leading={<FontAwesomeIcon icon={faTrash} />}
                     onClick={choose(onRemove)}
-                    className="note-header-remove"
+                    color="error"
                   >
                     {t("_pages:trash.moveToTrash")}
                   </ContextMenuItem>
