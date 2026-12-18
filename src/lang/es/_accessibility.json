@@ -115,5 +115,21 @@
   "toast": {
     "label": "Notificaciones",
     "close": "Cerrar"
+  },
+  "loadError": {
+    "retry": "Reintentar",
+    "errorId": "ID del error",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar",
+    "cachedNotes": "No se pudo actualizar. Se muestran las notas guardadas en este dispositivo.",
+    "notesFailed": "No se pudieron cargar tus notas.",
+    "trashFailed": "No se pudo cargar la papelera.",
+    "tagsFailed": "No se pudieron cargar tus etiquetas.",
+    "sharedFailed": "No se pudieron cargar las notas compartidas.",
+    "noteFailed": "No se pudo cargar esta nota.",
+    "refreshFailed": "No se pudo actualizar. Se muestra lo cargado antes.",
+    "syncFailed": "No está al día. Haz clic para reintentar.",
+    "loadingNotes": "Cargando notas"
   }
 }

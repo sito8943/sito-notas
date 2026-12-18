@@ -60,7 +60,14 @@
       "favorites": "Favorites"
     },
     "searchPlaceholder": "Search in titles and content",
-    "welcomeGuest": "Welcome, guest"
+    "welcomeGuest": "Welcome, guest",
+    "empty": {
+      "title": "Write your first note",
+      "text": "Notes you create show up here, ready to search and tag.",
+      "add": "New note",
+      "noResults": "No notes match \"{{query}}\".",
+      "clear": "Clear search"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -172,7 +179,8 @@
       "invalidType": "Only JPG, PNG, WebP or GIF images can be pasted",
       "tooLarge": "The image is larger than 5 MB"
     },
-    "guestImages": "Sign in to add images"
+    "guestImages": "Sign in to add images",
+    "uploadingImage": "Uploading image…"
   },
   "trash": {
     "moveToTrash": "Move to trash",

@@ -41,7 +41,10 @@ function Password() {
     setError,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<ChangePasswordForm>({ defaultValues: CHANGE_PASSWORD_DEFAULTS });
+  } = useForm<ChangePasswordForm>({
+    mode: "onBlur",
+    defaultValues: CHANGE_PASSWORD_DEFAULTS,
+  });
 
   const onSubmit = handleSubmit(async ({ currentPassword, password }) => {
     try {

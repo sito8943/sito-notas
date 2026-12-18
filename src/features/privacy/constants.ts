@@ -24,6 +24,9 @@ export const NOTES_FEATURES = [
   "auth.guest_migrate_accept",
   "auth.guest_migrate_keep",
   "auth.guest_migrate_retry",
+  "notes.add_from_empty",
+  "notes.clear_search",
+  "notes.retry_load",
 ] as const;
 
 /** `AppRoute` keys that are not screens: catch-alls and routes not wired yet */

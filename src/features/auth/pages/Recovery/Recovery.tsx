@@ -34,7 +34,7 @@ function Recovery() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<RecoveryForm>({ defaultValues: { email: "" } });
+  } = useForm<RecoveryForm>({ mode: "onBlur", defaultValues: { email: "" } });
 
   const onSubmit = handleSubmit(async ({ email }) => {
     try {

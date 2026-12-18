@@ -18,7 +18,7 @@ import type { UsePublicNoteResult } from "./types";
 function usePublicNote(token: string | undefined): UsePublicNoteResult {
   const appApiClient = useAppApiClient();
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading, error, refetch } = useQuery({
     queryKey: getPublicNoteKey(token ?? ""),
     queryFn: () => appApiClient.Note.getPublic(token ?? ""),
     enabled: Boolean(token),
@@ -32,6 +32,8 @@ function usePublicNote(token: string | undefined): UsePublicNoteResult {
     isLoading,
     notFound: !token || isHttpError(error, NOT_FOUND_STATUS),
     isError: error !== null,
+    error,
+    retry: () => void refetch(),
   };
 }
 

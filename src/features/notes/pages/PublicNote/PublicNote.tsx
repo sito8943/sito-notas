@@ -15,6 +15,7 @@ import { AppRoute, getNoteRoute } from "@/shared/routes";
 import { useAccount } from "@/features/auth";
 
 // components
+import { LoadFailed } from "@/shared/components/molecules/LoadFailed";
 import { LogoMark } from "@/shared/components/atoms/LogoMark";
 import { ThemeToggle } from "@/shared/components/molecules/ThemeToggle";
 import { NoteEditor } from "@/features/notes/components/NoteEditor";
@@ -34,7 +35,8 @@ import "./styles.css";
 function PublicNote() {
   const { token } = useParams();
   const { t, i18n } = useTranslation();
-  const { note, isLoading, notFound, isError } = usePublicNote(token);
+  const { note, isLoading, notFound, isError, error, retry } =
+    usePublicNote(token);
   const { account } = useAccount();
 
   // Signed in: their notes; otherwise sign in
@@ -74,18 +76,20 @@ function PublicNote() {
             <div className="public-note-title-skeleton skeleton-box" />
             <div className="public-note-content-skeleton skeleton-box" />
           </>
-        ) : notFound || isError || !note ? (
+        ) : notFound ? (
           <div className="public-note-missing">
             <FontAwesomeIcon
               icon={faLinkSlash}
               className="public-note-missing-icon"
             />
-            <p>
-              {notFound
-                ? t("_pages:publicNote.notFound")
-                : t("_accessibility:errors.unknown")}
-            </p>
+            <p>{t("_pages:publicNote.notFound")}</p>
           </div>
+        ) : isError || !note ? (
+          <LoadFailed
+            error={error}
+            message={t("_accessibility:loadError.noteFailed")}
+            onRetry={retry}
+          />
         ) : (
           <>
             <div className="public-note-heading">

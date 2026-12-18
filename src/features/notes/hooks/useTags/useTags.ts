@@ -8,25 +8,29 @@ import { useDataScope } from "@/features/auth";
 import { getTagsKey } from "@/features/notes/constants";
 
 // models
-import type { NoteCategory } from "@/features/notes/models";
-
-import { NO_TAGS } from "./constants";
+import type { UseTagsResult } from "./types";
 
 /**
  * Every tag of the user, sorted by name
- * @returns tags and loading flag
+ * @returns tags (undefined until loaded), loading and error state
  */
-function useTags(): { tags: NoteCategory[]; isLoading: boolean } {
+function useTags(): UseTagsResult {
   const categoryClient = useCategoryClient();
   const scope = useDataScope();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: getTagsKey(scope),
     queryFn: () => categoryClient.list(),
     enabled: scope !== undefined,
   });
 
-  return { tags: data ?? NO_TAGS, isLoading };
+  return {
+    tags: data,
+    isLoading,
+    isError,
+    error,
+    retry: () => void refetch(),
+  };
 }
 
 export default useTags;

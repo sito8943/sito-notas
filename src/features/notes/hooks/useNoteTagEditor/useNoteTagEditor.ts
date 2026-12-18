@@ -8,6 +8,7 @@ import { findTagByName, pickTagColor } from "@/features/notes/utils";
 // models
 import type { Note, NoteCategory } from "@/features/notes/models";
 
+import { NO_TAGS } from "./constants";
 import type { UseNoteTagEditorResult } from "./types";
 
 /**
@@ -17,7 +18,8 @@ import type { UseNoteTagEditorResult } from "./types";
  * @returns tags, selection and actions
  */
 function useNoteTagEditor(note: Note | null): UseNoteTagEditorResult {
-  const { tags } = useTags();
+  const { tags: loadedTags } = useTags();
+  const tags = loadedTags ?? NO_TAGS;
   const { create } = useTagActions();
   const setNoteTags = useSetNoteTags();
 

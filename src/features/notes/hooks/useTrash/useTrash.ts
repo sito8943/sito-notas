@@ -25,7 +25,7 @@ function useTrash(): UseTrashResult {
   const noteClient = useNoteClient();
   const scope = useDataScope();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: getTrashKey(scope),
     queryFn: () => noteClient.listTrash(),
     enabled: scope !== undefined,
@@ -62,8 +62,11 @@ function useTrash(): UseTrashResult {
   });
 
   return {
-    notes: data ?? [],
+    notes: data,
     isLoading,
+    isError,
+    error,
+    retry: () => void refetch(),
     restore,
     removePermanently,
   };

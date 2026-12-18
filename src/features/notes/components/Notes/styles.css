@@ -1,8 +1,23 @@
 @reference "@/styles/global.css";
 
-/* Placeholders while loading: CSS columns, same breakpoints as NotesGrid */
-.notes-skeletons {
-  @apply columns-4 gap-5 xl:columns-3 lg:columns-2 sm:columns-1;
+/* Refetching: the notes stay, faded, and are never replaced by skeletons */
+.notes-content {
+  @apply transition-opacity duration-300 ease-in-out;
+}
+
+.notes-content[data-refreshing] {
+  @apply opacity-60;
+}
+
+/* Same corner as the sync spinner */
+.notes-sync-failed {
+  @apply fixed bottom-1 left-1 z-20 md:bottom-20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-content {
+    @apply transition-none;
+  }
 }
 
 .notes-syncing {
@@ -16,15 +31,6 @@
 /* Small screens add notes from the bottom navigation */
 .notes-fab {
   @apply z-10 p-6 text-2xl md:hidden;
-}
-
-.notes-empty {
-  @apply py-10 text-center text-text-muted;
-}
-
-/* Combined with the global .skeleton-box helper */
-.notes-skeleton {
-  @apply mb-5 h-[300px] w-full break-inside-avoid rounded-xl!;
 }
 
 /* Combined with the global .primary helper */

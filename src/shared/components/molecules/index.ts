@@ -9,3 +9,4 @@ export * from "./BottomNavigation";
 export * from "./Tabs";
 export * from "./PageHeader";
 export * from "./Select";
+export * from "./LoadFailed";

@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 import { AppRoute } from "@/shared/routes";
 
 // @sito/ui
-import { useDialog } from "@sito/ui";
+import { useDelayedFlag, useDialog } from "@sito/ui";
 
 // components
 import { Syncing } from "@/shared/components/atoms/Syncing";
@@ -97,6 +97,14 @@ function Note() {
     removeNote.mutate(note.id);
   };
 
+  // Waits before showing and stays a moment: quick saves show nothing
+  const showSyncing = useDelayedFlag(
+    isLoading ||
+      status === NoteSaveStatus.Saving ||
+      removeNote.isPending ||
+      imageUpload.isUploading,
+  );
+
   return (
     <main className="note">
       <NoteHeader
@@ -114,17 +122,14 @@ function Note() {
         shared={shared}
         editor={editor}
       />
-      <div
-        className={clsx(
-          "note-syncing",
-          (isLoading ||
-            status === NoteSaveStatus.Saving ||
-            removeNote.isPending ||
-            imageUpload.isUploading) &&
-            "visible",
-        )}
-      >
-        <Syncing />
+      <div className={clsx("note-syncing", showSyncing && "visible")}>
+        <Syncing
+          label={
+            imageUpload.isUploading
+              ? t("_pages:note.uploadingImage")
+              : undefined
+          }
+        />
       </div>
       {isGuest ? null : (
         <ShareNoteDialog

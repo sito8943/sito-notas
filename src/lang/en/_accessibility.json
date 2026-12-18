@@ -140,5 +140,21 @@
   "toast": {
     "label": "Notifications",
     "close": "Close"
+  },
+  "loadError": {
+    "retry": "Try again",
+    "errorId": "Error ID",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Could not copy",
+    "cachedNotes": "Could not refresh. Showing the notes saved on this device.",
+    "notesFailed": "Your notes could not be loaded.",
+    "trashFailed": "The trash could not be loaded.",
+    "tagsFailed": "Your tags could not be loaded.",
+    "sharedFailed": "Shared notes could not be loaded.",
+    "noteFailed": "This note could not be loaded.",
+    "refreshFailed": "Could not refresh. Showing what was loaded before.",
+    "syncFailed": "Not up to date. Click to try again.",
+    "loadingNotes": "Loading notes"
   }
 }

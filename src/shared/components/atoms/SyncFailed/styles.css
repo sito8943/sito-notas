@@ -1,0 +1,20 @@
+@reference "@/styles/global.css";
+
+/* Persistent marker: stays until the next refresh works */
+.sync-failed {
+  @apply flex h-10 w-10 items-center justify-center rounded-full bg-bg-warning text-xl text-warning;
+  animation: sync-failed-in 300ms ease both;
+}
+
+@keyframes sync-failed-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-failed {
+    animation: none;
+  }
+}

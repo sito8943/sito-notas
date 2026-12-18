@@ -42,6 +42,7 @@ function UpdatePassword() {
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<UpdatePasswordForm>({
+    mode: "onBlur",
     defaultValues: { password: "", confirmPassword: "" },
   });
 

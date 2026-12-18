@@ -16,6 +16,7 @@ import { useGoBack } from "@/shared/hooks";
 
 // components
 import { PageHeader } from "@/shared/components/molecules/PageHeader";
+import { LoadFailed } from "@/shared/components/molecules/LoadFailed";
 import { ConfirmDialog } from "@/shared/components/organisms/ConfirmDialog";
 import { TrashNote } from "@/features/notes/components/TrashNote";
 
@@ -31,7 +32,15 @@ import "./styles.css";
 function Trash() {
   const { t } = useTranslation();
 
-  const { notes, isLoading, restore, removePermanently } = useTrash();
+  const {
+    notes,
+    isLoading,
+    isError,
+    error,
+    retry,
+    restore,
+    removePermanently,
+  } = useTrash();
   const goBack = useGoBack(AppRoute.Home);
 
   // Notes waiting for the user to confirm the delete for good
@@ -66,7 +75,7 @@ function Trash() {
               {t("_pages:trash.description", { days: TRASH_RETENTION_DAYS })}
             </p>
           </div>
-          {notes.length > 1 ? (
+          {notes && notes.length > 1 ? (
             <Button
               variant="outlined"
               color="error"
@@ -84,23 +93,41 @@ function Trash() {
               <div key={skeleton} className="trash-skeleton skeleton-box" />
             ))}
           </section>
+        ) : !notes ? (
+          isError ? (
+            <LoadFailed
+              error={error}
+              message={t("_accessibility:loadError.trashFailed")}
+              onRetry={retry}
+            />
+          ) : null
         ) : notes.length === 0 ? (
           <div className="trash-empty">
             <FontAwesomeIcon icon={faTrashCan} className="trash-empty-icon" />
             <p>{t("_pages:trash.emptyState")}</p>
           </div>
         ) : (
-          <section className="trash-list">
-            {notes.map((note) => (
-              <TrashNote
-                key={note.id}
-                note={note}
-                onRestore={(id) => restore.mutate([id])}
-                onDelete={(id) => setToDelete([id])}
-                disabled={busy}
+          <>
+            {isError ? (
+              <LoadFailed
+                compact
+                error={error}
+                message={t("_accessibility:loadError.refreshFailed")}
+                onRetry={retry}
               />
-            ))}
-          </section>
+            ) : null}
+            <section className="trash-list">
+              {notes.map((note) => (
+                <TrashNote
+                  key={note.id}
+                  note={note}
+                  onRestore={(id) => restore.mutate([id])}
+                  onDelete={(id) => setToDelete([id])}
+                  disabled={busy}
+                />
+              ))}
+            </section>
+          </>
         )}
       </div>
 
