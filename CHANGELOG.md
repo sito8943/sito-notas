@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.23.0 - 2026-12-18
+
+### Features
+
+- Move guest data to your account: after signing in from guest mode, a dialog offers to move guest notes and tags (tags merged by name), shows progress, and retries only what failed (`a80377e`, `81c4b19`)
+- Empty states on the notes list: first use offers "New note"; a search with no results names the query and clears it (`f04701f`)
+- Failed loads say so instead of looking empty, with Retry and a copyable error ID on the notes list, Trash, Tags, Shared and public notes (`b0d81a9`)
+- Spinners only show after 500 ms and never blink; image uploads say "Uploading image…" (`a5140cf`)
+- Refreshing fades the list instead of blanking it; a failed refresh leaves a corner marker with retry (`41ee38e`)
+- Long titles wrap to two lines; the loading skeleton matches the note grid (`4124b97`)
+
+### Changed
+
+- Sign-in and password forms validate when leaving a field, not while typing (`1732fac`)
+- Remove menu items use the `@sito/ui` error colour; `@sito/ui` 0.15.0 (`ab2112f`, `6247ae9`, `aa71afb`)
+
+### Fixed
+
+- PWA icons padded like native macOS icons and versioned so installed apps refresh (`a96ac88`, `ebe8a05`)
+
+### Internal
+
+- Drop unused `.button-loading` rules (`ee93b5e`)
+
 ## 0.22.0 - 2026-12-06
 
 ### Features
