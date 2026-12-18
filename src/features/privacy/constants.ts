@@ -23,6 +23,7 @@ export const NOTES_FEATURES = [
   "auth.continue_as_guest",
   "notes.add_from_empty",
   "notes.clear_search",
+  "notes.retry_load",
 ] as const;
 
 /** `AppRoute` keys that are not screens: catch-alls and routes not wired yet */

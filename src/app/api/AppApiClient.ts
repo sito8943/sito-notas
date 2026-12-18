@@ -1,6 +1,7 @@
 import config from "@/shared/config";
-import { HttpClient, SessionManager, UserApiClient } from "@sito/app-core";
+import { SessionManager, UserApiClient } from "@sito/app-core";
 import { SocketClient, toSocketUrl } from "@/shared/lib/socket";
+import { RequestIdHttpClient } from "@/shared/lib/http";
 
 import { SESSION_STORAGE_KEY } from "@/features/auth";
 import { CategoryApiClient, NoteApiClient } from "@/features/notes";
@@ -18,8 +19,14 @@ export class AppApiClient {
 
   constructor() {
     const session = new SessionManager({ storageKey: SESSION_STORAGE_KEY });
-    const authHttp = new HttpClient({ baseUrl: config.authUrl, session });
-    const apiHttp = new HttpClient({ baseUrl: config.apiUrl, session });
+    const authHttp = new RequestIdHttpClient({
+      baseUrl: config.authUrl,
+      session,
+    });
+    const apiHttp = new RequestIdHttpClient({
+      baseUrl: config.apiUrl,
+      session,
+    });
 
     this.user = new UserApiClient(authHttp, session);
     this.note = new NoteApiClient(apiHttp);

@@ -32,7 +32,16 @@ function CacheProvider({ children }: CacheProviderProps) {
 
   const scope = useDataScope();
 
-  const { data, isLoading, isFetching, isPending, isRefetching } = useQuery({
+  const {
+    data,
+    error,
+    isError,
+    isLoading,
+    isFetching,
+    isPending,
+    isRefetching,
+    refetch,
+  } = useQuery({
     queryKey: getNotesListKey(scope),
     queryFn: () => noteClient.list(),
     enabled: scope !== undefined,
@@ -66,15 +75,30 @@ function CacheProvider({ children }: CacheProviderProps) {
     [scope],
   );
 
+  const retry = useCallback(() => void refetch(), [refetch]);
+
   const value = useMemo(
     () => ({
       isLoading,
+      isError,
+      error,
+      retry,
       isSyncing: isFetching || isPending || isRefetching,
       refresh,
       cache: cachedData,
       localSet: setCache,
     }),
-    [isLoading, isFetching, isPending, isRefetching, refresh, cachedData],
+    [
+      isLoading,
+      isError,
+      error,
+      retry,
+      isFetching,
+      isPending,
+      isRefetching,
+      refresh,
+      cachedData,
+    ],
   );
 
   return (

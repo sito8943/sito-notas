@@ -17,14 +17,20 @@ function useSharedNotes(): UseSharedNotesResult {
   const appApiClient = useAppApiClient();
   const scope = useDataScope();
 
-  const { data, isLoading, isError } = useQuery({
+  const { data, isLoading, isError, error, refetch } = useQuery({
     queryKey: getSharedNotesKey(scope),
     queryFn: () => appApiClient.Note.listShared(),
     // Sharing needs an account: guests have no shared notes
     enabled: typeof scope === "number",
   });
 
-  return { notes: data ?? [], isLoading, isError };
+  return {
+    notes: data,
+    isLoading,
+    isError,
+    error,
+    retry: () => void refetch(),
+  };
 }
 
 export default useSharedNotes;

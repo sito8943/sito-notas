@@ -38,7 +38,3 @@
 .shared-empty-icon {
   @apply text-5xl;
 }
-
-.shared-error {
-  @apply text-sm text-bg-error;
-}

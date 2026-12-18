@@ -56,7 +56,7 @@ function CategoryTabs() {
         disabled: favorites === 0,
       },
       // Most used tags first; empty (disabled) ones end up last
-      ...sortTagsByUses(tags, uses).map(({ id, name }) => {
+      ...sortTagsByUses(tags ?? [], uses).map(({ id, name }) => {
         const count = uses.get(id) ?? 0;
         return { value: id, label: name, count, disabled: count === 0 };
       }),
@@ -71,7 +71,8 @@ function CategoryTabs() {
   // The selected tab can empty out (last favorite unmarked, tag removed
   // from its last note) or vanish (tag deleted): back to "All"
   useEffect(() => {
-    if (isLoading || notesLoading || !cache) return;
+    // Tags or notes unknown (loading or failed): keep the selection
+    if (isLoading || notesLoading || !cache || !tags) return;
     if (selected === ALL_CATEGORIES_TAB) return;
     const tab = tabs.find((current) => current.value === selected);
     if (tab && !tab.disabled) return;
@@ -80,6 +81,7 @@ function CategoryTabs() {
   }, [
     selected,
     tabs,
+    tags,
     isLoading,
     notesLoading,
     cache,

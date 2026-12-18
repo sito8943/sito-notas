@@ -30,6 +30,7 @@ import {
 
 // components
 import { FAB } from "@/shared/components/atoms/FAB";
+import { LoadFailed } from "@/shared/components/molecules/LoadFailed";
 import { Syncing } from "@/shared/components/atoms/Syncing";
 import { RemoveNoteDialog } from "@/features/notes/components/RemoveNoteDialog";
 import { NotesGrid } from "@/features/notes/components/NotesGrid";
@@ -64,7 +65,7 @@ function Notes() {
     categoryId,
   } = useSearch();
 
-  const { cache, isLoading, isSyncing } = useCache();
+  const { cache, isLoading, isError, error, retry, isSyncing } = useCache();
 
   // Note waiting for the user to confirm the move to the trash
   const [toRemove, setToRemove] = useState<number | null>(null);
@@ -168,21 +169,42 @@ function Notes() {
             <div key={skeleton} className="notes-skeleton skeleton-box" />
           ))}
         </div>
-      ) : emptyKind ? (
-        <NotesEmpty
-          kind={emptyKind}
-          query={searchValue.trim()}
-          onAdd={() => addNote.mutate()}
-          onClear={() => setSearchValue("")}
-          isAdding={isAdding}
-        />
+      ) : !cache ? (
+        // Never "empty": a failed load says so and offers Retry
+        isError ? (
+          <LoadFailed
+            error={error}
+            message={t("_accessibility:loadError.notesFailed")}
+            onRetry={retry}
+          />
+        ) : null
       ) : (
-        <NotesGrid
-          notes={visible}
-          renderNote={renderNote}
-          onMove={moveNote}
-          onMenu={openMenu}
-        />
+        <>
+          {isError ? (
+            <LoadFailed
+              compact
+              error={error}
+              message={t("_accessibility:loadError.cachedNotes")}
+              onRetry={retry}
+            />
+          ) : null}
+          {emptyKind ? (
+            <NotesEmpty
+              kind={emptyKind}
+              query={searchValue.trim()}
+              onAdd={() => addNote.mutate()}
+              onClear={() => setSearchValue("")}
+              isAdding={isAdding}
+            />
+          ) : (
+            <NotesGrid
+              notes={visible}
+              renderNote={renderNote}
+              onMove={moveNote}
+              onMenu={openMenu}
+            />
+          )}
+        </>
       )}
       <div
         className={clsx(

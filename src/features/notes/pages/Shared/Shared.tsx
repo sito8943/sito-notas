@@ -18,6 +18,7 @@ import { useMarkSharedSeen } from "@/features/notes/hooks/useMarkSharedSeen";
 
 // components
 import { PageHeader } from "@/shared/components/molecules/PageHeader";
+import { LoadFailed } from "@/shared/components/molecules/LoadFailed";
 import { SharedNote } from "@/features/notes/components/SharedNote";
 
 import "./styles.css";
@@ -27,7 +28,7 @@ function Shared() {
   const { t } = useTranslation();
   const goBack = useGoBack(AppRoute.Home);
   const { isGuest } = useAccount();
-  const { notes, isLoading, isError } = useSharedNotes();
+  const { notes, isLoading, isError, error, retry } = useSharedNotes();
   // Opening the page clears the "new" badge
   useMarkSharedSeen();
 
@@ -57,19 +58,35 @@ function Shared() {
               <div key={skeleton} className="shared-skeleton skeleton-box" />
             ))}
           </section>
-        ) : isError ? (
-          <p className="shared-error">{t("_accessibility:errors.unknown")}</p>
+        ) : !notes ? (
+          isError ? (
+            <LoadFailed
+              error={error}
+              message={t("_accessibility:loadError.sharedFailed")}
+              onRetry={retry}
+            />
+          ) : null
         ) : notes.length === 0 ? (
           <div className="shared-empty">
             <FontAwesomeIcon icon={faUserGroup} className="shared-empty-icon" />
             <p>{t("_pages:shared.emptyState")}</p>
           </div>
         ) : (
-          <section className="shared-list">
-            {notes.map((note) => (
-              <SharedNote key={note.id} note={note} />
-            ))}
-          </section>
+          <>
+            {isError ? (
+              <LoadFailed
+                compact
+                error={error}
+                message={t("_accessibility:loadError.refreshFailed")}
+                onRetry={retry}
+              />
+            ) : null}
+            <section className="shared-list">
+              {notes.map((note) => (
+                <SharedNote key={note.id} note={note} />
+              ))}
+            </section>
+          </>
         )}
       </div>
     </main>
