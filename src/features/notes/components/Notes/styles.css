@@ -5,6 +5,26 @@
   @apply columns-4 gap-5 xl:columns-3 lg:columns-2 sm:columns-1;
 }
 
+/* Refetching: the notes stay, faded, and are never replaced by skeletons */
+.notes-content {
+  @apply transition-opacity duration-300 ease-in-out;
+}
+
+.notes-content[data-refreshing] {
+  @apply opacity-60;
+}
+
+/* Same corner as the sync spinner */
+.notes-sync-failed {
+  @apply fixed bottom-1 left-1 z-20 md:bottom-20;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notes-content {
+    @apply transition-none;
+  }
+}
+
 .notes-syncing {
   @apply pointer-events-none fixed bottom-1 left-1 z-20 h-10 w-10 scale-0 rounded-full bg-(--sito-ui-color-primary-default) text-(--sito-ui-color-primary-text) transition-all duration-300 ease-in-out md:bottom-20;
 }

@@ -32,12 +32,14 @@ import {
 import { FAB } from "@/shared/components/atoms/FAB";
 import { LoadFailed } from "@/shared/components/molecules/LoadFailed";
 import { Syncing } from "@/shared/components/atoms/Syncing";
+import { SyncFailed } from "@/shared/components/atoms/SyncFailed";
 import { RemoveNoteDialog } from "@/features/notes/components/RemoveNoteDialog";
 import { NotesGrid } from "@/features/notes/components/NotesGrid";
 import { NotesEmpty } from "@/features/notes/components/NotesEmpty";
 import { NoteContextMenu } from "@/features/notes/components/NoteContextMenu";
 import { NoteTagsDialog } from "@/features/notes/components/NoteTagsDialog";
 import { useAccount } from "@/features/auth";
+import { useTrackFeature } from "@/features/privacy";
 import { ShareNoteDialog } from "@/features/notes/components/ShareNoteDialog";
 
 // utils
@@ -125,6 +127,7 @@ function Notes() {
     [],
   );
 
+  const track = useTrackFeature();
   const { isGuest } = useAccount();
   const addNote = useAddNote();
   // Any add button (this FAB or the mobile bottom navigation)
@@ -148,11 +151,24 @@ function Notes() {
     isLoading || isAdding || removeNote.isPending,
   );
 
+  // Refetch keeps the notes on screen, faded, until the answer arrives
+  const refreshing = useDelayedFlag(isSyncing && !isLoading && !!cache);
+
   return (
     <section className="notes">
       <div className={clsx("notes-syncing", showSyncing && "visible")}>
         <Syncing />
       </div>
+      {isError && cache && !showSyncing ? (
+        <SyncFailed
+          label={t("_accessibility:loadError.syncFailed")}
+          onRetry={() => {
+            track("notes.retry_load");
+            retry();
+          }}
+          className="notes-sync-failed"
+        />
+      ) : null}
       <FAB
         onClick={() => addNote.mutate()}
         disabled={isAdding}
@@ -179,7 +195,10 @@ function Notes() {
           />
         ) : null
       ) : (
-        <>
+        <div
+          className="notes-content"
+          data-refreshing={refreshing || undefined}
+        >
           {isError ? (
             <LoadFailed
               compact
@@ -204,7 +223,7 @@ function Notes() {
               onMenu={openMenu}
             />
           )}
-        </>
+        </div>
       )}
       <div
         className={clsx("notes-spinner", "primary", showSpinner && "visible")}

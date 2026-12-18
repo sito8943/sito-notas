@@ -153,6 +153,7 @@
     "tagsFailed": "Your tags could not be loaded.",
     "sharedFailed": "Shared notes could not be loaded.",
     "noteFailed": "This note could not be loaded.",
-    "refreshFailed": "Could not refresh. Showing what was loaded before."
+    "refreshFailed": "Could not refresh. Showing what was loaded before.",
+    "syncFailed": "Not up to date. Click to try again."
   }
 }

@@ -120,4 +120,23 @@ describe("Notes states", () => {
     const { queryByText } = renderNotes();
     expect(queryByText("_accessibility:loadError.cachedNotes")).toBeTruthy();
   });
+
+  it("a refetch fades the notes and never goes back to the skeleton", () => {
+    cacheState.cache = [];
+    cacheState.isSyncing = true;
+    const { container } = renderNotes();
+    const content = () => container.querySelector(".notes-content");
+
+    expect(content()?.hasAttribute("data-refreshing")).toBe(false);
+    act(() => void vi.advanceTimersByTime(600));
+    expect(content()?.hasAttribute("data-refreshing")).toBe(true);
+    expect(container.querySelector(".notes-skeletons")).toBeNull();
+  });
+
+  it("a failed refresh leaves a persistent marker", () => {
+    cacheState.isError = true;
+    cacheState.cache = [];
+    const { getByLabelText } = renderNotes();
+    expect(getByLabelText("_accessibility:loadError.syncFailed")).toBeTruthy();
+  });
 });
