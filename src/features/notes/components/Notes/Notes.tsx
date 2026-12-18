@@ -9,7 +9,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faAdd } from "@fortawesome/free-solid-svg-icons";
 
 // @sito/ui
-import { Spinner, useContextMenu } from "@sito/ui";
+import { Spinner, useContextMenu, useDelayedFlag } from "@sito/ui";
 
 // providers
 import { useSearch } from "@/features/notes/providers/SearchProvider";
@@ -139,18 +139,18 @@ function Notes() {
     categoryId,
   });
 
+  // Indicators wait before showing and stay a moment, so fast answers
+  // show none and slow ones do not blink
+  const showSyncing = useDelayedFlag(
+    isSyncing || isAdding || removeNote.isPending || reorderNotes.isPending,
+  );
+  const showSpinner = useDelayedFlag(
+    isLoading || isAdding || removeNote.isPending,
+  );
+
   return (
     <section className="notes">
-      <div
-        className={clsx(
-          "notes-syncing",
-          (isSyncing ||
-            isAdding ||
-            removeNote.isPending ||
-            reorderNotes.isPending) &&
-            "visible",
-        )}
-      >
+      <div className={clsx("notes-syncing", showSyncing && "visible")}>
         <Syncing />
       </div>
       <FAB
@@ -207,11 +207,7 @@ function Notes() {
         </>
       )}
       <div
-        className={clsx(
-          "notes-spinner",
-          "primary",
-          (isLoading || isAdding || removeNote.isPending) && "visible",
-        )}
+        className={clsx("notes-spinner", "primary", showSpinner && "visible")}
       >
         <Spinner />
       </div>

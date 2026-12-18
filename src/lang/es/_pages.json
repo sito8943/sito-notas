@@ -186,7 +186,8 @@
       "invalidType": "Solo se pueden pegar imágenes JPG, PNG, WebP o GIF",
       "tooLarge": "La imagen pesa más de 5 MB"
     },
-    "guestImages": "Inicia sesión para añadir imágenes"
+    "guestImages": "Inicia sesión para añadir imágenes",
+    "uploadingImage": "Subiendo imagen…"
   },
   "trash": {
     "moveToTrash": "Mover a la papelera",

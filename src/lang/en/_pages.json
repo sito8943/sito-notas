@@ -179,7 +179,8 @@
       "invalidType": "Only JPG, PNG, WebP or GIF images can be pasted",
       "tooLarge": "The image is larger than 5 MB"
     },
-    "guestImages": "Sign in to add images"
+    "guestImages": "Sign in to add images",
+    "uploadingImage": "Uploading image…"
   },
   "trash": {
     "moveToTrash": "Move to trash",
