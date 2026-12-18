@@ -67,7 +67,14 @@
       "favorites": "Favoritas"
     },
     "searchPlaceholder": "Buscar en títulos y contenido",
-    "welcomeGuest": "Bienvenido, invitado"
+    "welcomeGuest": "Bienvenido, invitado",
+    "empty": {
+      "title": "Escribe tu primera nota",
+      "text": "Las notas que crees aparecerán aquí, listas para buscar y etiquetar.",
+      "add": "Nueva nota",
+      "noResults": "Ninguna nota coincide con \"{{query}}\".",
+      "clear": "Borrar búsqueda"
+    }
   },
   "settings": {
     "title": "Configuración",

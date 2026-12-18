@@ -33,10 +33,14 @@ import { FAB } from "@/shared/components/atoms/FAB";
 import { Syncing } from "@/shared/components/atoms/Syncing";
 import { RemoveNoteDialog } from "@/features/notes/components/RemoveNoteDialog";
 import { NotesGrid } from "@/features/notes/components/NotesGrid";
+import { NotesEmpty } from "@/features/notes/components/NotesEmpty";
 import { NoteContextMenu } from "@/features/notes/components/NoteContextMenu";
 import { NoteTagsDialog } from "@/features/notes/components/NoteTagsDialog";
 import { useAccount } from "@/features/auth";
 import { ShareNoteDialog } from "@/features/notes/components/ShareNoteDialog";
+
+// utils
+import { getNotesEmptyKind } from "@/features/notes/components/NotesEmpty/utils";
 
 // models
 import type { Note } from "@/features/notes/models";
@@ -52,7 +56,13 @@ const PreviewNote = loadable(
 function Notes() {
   const { t } = useTranslation();
 
-  const { searchFunction, favoritesOnly, categoryId } = useSearch();
+  const {
+    searchFunction,
+    searchValue,
+    setSearchValue,
+    favoritesOnly,
+    categoryId,
+  } = useSearch();
 
   const { cache, isLoading, isSyncing } = useCache();
 
@@ -119,6 +129,15 @@ function Notes() {
   // Any add button (this FAB or the mobile bottom navigation)
   const isAdding = useIsMutating({ mutationKey: ADD_NOTE_MUTATION_KEY }) > 0;
 
+  // A failed load leaves `cache` undefined: never an empty state then
+  const emptyKind = getNotesEmptyKind({
+    total: cache?.length,
+    visible: visible.length,
+    query: searchValue,
+    favoritesOnly,
+    categoryId,
+  });
+
   return (
     <section className="notes">
       <div
@@ -149,12 +168,14 @@ function Notes() {
             <div key={skeleton} className="notes-skeleton skeleton-box" />
           ))}
         </div>
-      ) : (favoritesOnly || categoryId !== null) && !visible.length ? (
-        <p className="notes-empty">
-          {favoritesOnly
-            ? t("_pages:home.notes.noFavorites")
-            : t("_pages:home.notes.noTagged")}
-        </p>
+      ) : emptyKind ? (
+        <NotesEmpty
+          kind={emptyKind}
+          query={searchValue.trim()}
+          onAdd={() => addNote.mutate()}
+          onClear={() => setSearchValue("")}
+          isAdding={isAdding}
+        />
       ) : (
         <NotesGrid
           notes={visible}

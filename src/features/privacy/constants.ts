@@ -21,6 +21,8 @@ export const NOTES_FEATURES = [
   "page.update_password",
   "page.public_note",
   "auth.continue_as_guest",
+  "notes.add_from_empty",
+  "notes.clear_search",
 ] as const;
 
 /** `AppRoute` keys that are not screens: catch-alls and routes not wired yet */

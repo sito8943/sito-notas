@@ -60,7 +60,14 @@
       "favorites": "Favorites"
     },
     "searchPlaceholder": "Search in titles and content",
-    "welcomeGuest": "Welcome, guest"
+    "welcomeGuest": "Welcome, guest",
+    "empty": {
+      "title": "Write your first note",
+      "text": "Notes you create show up here, ready to search and tag.",
+      "add": "New note",
+      "noResults": "No notes match \"{{query}}\".",
+      "clear": "Clear search"
+    }
   },
   "settings": {
     "title": "Settings",

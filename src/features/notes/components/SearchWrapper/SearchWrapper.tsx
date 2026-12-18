@@ -15,7 +15,7 @@ import "./styles.css";
 
 function SearchWrapper() {
   const { t } = useTranslation();
-  const { setSearchValue } = useSearch();
+  const { searchValue, setSearchValue } = useSearch();
 
   const [toSearch, setToSearch] = useState("");
   const debounced = useDebounce(toSearch, 500);
@@ -24,6 +24,11 @@ function SearchWrapper() {
     setSearchValue(debounced);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debounced]);
+
+  // The query was cleared elsewhere (the "no results" button)
+  useEffect(() => {
+    if (searchValue === "") setToSearch("");
+  }, [searchValue]);
 
   return (
     <section role="search">
