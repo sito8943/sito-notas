@@ -1,5 +1,8 @@
 @reference "@/styles/global.css";
 
+/* @sito/ui 0.14 ships no text input component or input tokens, so this field
+   stays app-owned; it already reads --sito-ui-color-* tokens. */
+
 .text-input-container {
   @apply w-full;
 }
