@@ -16,4 +16,4 @@ export interface GuestData {
 }
 
 /** Minimal storage the guest store needs (localStorage in the app) */
-export type GuestStorage = Pick<Storage, "getItem" | "setItem">;
+export type GuestStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
