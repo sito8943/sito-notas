@@ -23,7 +23,6 @@ import { useAccount } from "@/features/auth";
 import { useToggleFavorite } from "@/features/notes/hooks/useToggleFavorite";
 
 import type { NoteContextMenuProps } from "./types";
-import "./styles.css";
 
 /**
  * Actions of a note card (right click, wide screens): open, share,
@@ -89,7 +88,7 @@ function NoteContextMenu(props: NoteContextMenuProps) {
           <ContextMenuItem
             leading={<FontAwesomeIcon icon={faTrash} />}
             onClick={choose(() => onDelete(note.id))}
-            className="note-context-menu-remove"
+            color="error"
           >
             {t("_pages:trash.moveToTrash")}
           </ContextMenuItem>
