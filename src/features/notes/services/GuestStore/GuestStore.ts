@@ -31,4 +31,9 @@ export class GuestStore {
     this.storage.setItem(GUEST_DATA_STORAGE_KEY, JSON.stringify(data));
     return result;
   }
+
+  /** Removes every guest note and tag from the browser */
+  clear(): void {
+    this.storage.removeItem(GUEST_DATA_STORAGE_KEY);
+  }
 }

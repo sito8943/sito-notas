@@ -10,6 +10,7 @@ const memoryStorage = (initial?: string): GuestStorage => {
   return {
     getItem: (key) => items.get(key) ?? null,
     setItem: (key, value) => void items.set(key, value),
+    removeItem: (key) => void items.delete(key),
   };
 };
 
@@ -58,5 +59,11 @@ describe("GuestStore", () => {
     }));
     expect(result).toBe("ok");
     expect(new GuestStore(storage).read().nextNoteId).toBe(5);
+  });
+
+  it("clears everything", () => {
+    const storage = memoryStorage("{}");
+    new GuestStore(storage).clear();
+    expect(storage.getItem(GUEST_DATA_STORAGE_KEY)).toBeNull();
   });
 });
