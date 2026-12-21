@@ -130,6 +130,7 @@
     "contentLabel": "Note content",
     "markdown": "Edit as Markdown",
     "notFound": "This note does not exist or was deleted",
+    "flushFailed": "Your last changes could not be saved. Open the note again to see them and retry.",
     "status": {
       "saving": "Saving…",
       "saved": "Saved",
@@ -274,6 +275,7 @@
       "publicHint": "Anyone with the link can read it, without an account. They can't edit it.",
       "copy": "Copy link",
       "copied": "Link copied",
+      "copyFailed": "Could not copy the link",
       "turnedOff": "Public link turned off. Links shared before no longer work."
     }
   },

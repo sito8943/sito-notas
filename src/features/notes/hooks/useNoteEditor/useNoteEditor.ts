@@ -94,6 +94,12 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
     mutate(debouncedDraft);
   }, [debouncedDraft, mutate]);
 
+  // Latest scope/toast/t for the cleanup below, which must only run on unmount
+  const flushEnvRef = useRef({ scope, t, toast });
+  useEffect(() => {
+    flushEnvRef.current = { scope, t, toast };
+  });
+
   // Leaving within the pause: save what is left, then refresh the list
   useEffect(
     () => () => {
@@ -111,7 +117,26 @@ function useNoteEditor(noteId: number | undefined): UseNoteEditorResult {
             ),
           ),
         )
-        .catch((flushError: unknown) => console.error(flushError));
+        .catch((flushError: unknown) => {
+          console.error(flushError);
+          const env = flushEnvRef.current;
+          // Keep what was typed in the cached note so reopening shows it
+          queryClient.setQueryData<Note>(
+            getNoteDetailKey(env.scope, pending.id),
+            (current) =>
+              current
+                ? {
+                    ...current,
+                    title: pending.title,
+                    content: pending.content,
+                  }
+                : current,
+          );
+          env.toast({
+            message: env.t("_pages:note.flushFailed"),
+            color: "error",
+          });
+        });
     },
     [noteClient],
   );
