@@ -39,6 +39,7 @@ function ShareCopyLinkButton({ noteId }: ShareCopyLinkButtonProps) {
       toast({ message: t("_pages:share.link.copied"), color: "success" });
     } catch (error) {
       console.error(error);
+      toast({ message: t("_pages:share.link.copyFailed"), color: "error" });
     }
   };
 

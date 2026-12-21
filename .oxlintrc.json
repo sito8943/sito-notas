@@ -38,6 +38,10 @@
         "allow": ["warn", "error"]
       }
     ],
+    "no-warning-comments": [
+      "error",
+      { "terms": ["todo", "fixme"], "location": "anywhere" }
+    ],
     "prefer-const": "error",
     "react/react-in-jsx-scope": "off"
   },

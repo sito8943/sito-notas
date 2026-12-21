@@ -57,6 +57,8 @@ function TabsProvider(props: TabsProviderProps) {
     try {
       toLocal(storageKey, state);
     } catch (error) {
+      // Log only: tabs keep working in memory; the only loss is that they are
+      // not restored on the next visit (storage full or blocked)
       console.error(error);
     }
   }, [storageKey, state]);

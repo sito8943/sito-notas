@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.24.0 - 2026-12-21
+
+### Fixed
+
+- Copying a note link that fails now says so; a save that fails when you close a note tells you and keeps what you typed in the open copy of the note (`2a110b1`)
+
+### Changed
+
+- `@sito/ui` 0.17.0 and `@sito/app-core` 0.1.0-alpha.3 (`916d7a0`)
+
+### Internal
+
+- Explain why cache and saved-tabs storage failures are log-only (`c8ff2b1`)
+- Lint forbids `todo`/`fixme` comments; agent docs say to search before writing a helper (`153e4c1`)
+- CI reports duplicate code with a non-blocking jscpd step (`d35c823`)
+- UI-states rules and archived plans (`55f7feb`); code-health plan archived
+
 ## 0.23.0 - 2026-12-18
 
 ### Features

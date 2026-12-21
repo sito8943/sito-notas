@@ -137,6 +137,7 @@
     "contentLabel": "Contenido de la nota",
     "markdown": "Editar como Markdown",
     "notFound": "Esta nota no existe o fue eliminada",
+    "flushFailed": "No se pudieron guardar tus últimos cambios. Abre la nota de nuevo para verlos y reintentar.",
     "status": {
       "saving": "Guardando…",
       "saved": "Guardado",
@@ -281,6 +282,7 @@
       "publicHint": "Cualquiera con el enlace puede leerla, sin cuenta. No puede editarla.",
       "copy": "Copiar enlace",
       "copied": "Enlace copiado",
+      "copyFailed": "No se pudo copiar el enlace",
       "turnedOff": "Enlace público desactivado. Los enlaces compartidos antes ya no funcionan."
     }
   },

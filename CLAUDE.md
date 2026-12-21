@@ -38,6 +38,7 @@ Notes PWA. Backend: sito-auth (accounts/tokens) + Sito Notes API (data).
 - Feature-sliced + atomic design; one component/hook/provider/service per file (see rules).
 - API: `shared/providers/ApiClientProvider` + declaration merging in `app/api/AppApiClient`; HTTP via `shared/lib/http`.
 - Styling: no inline Tailwind chains; sibling `styles.css` per component with `@apply`, `@reference "@/styles/global.css";`, state via modifier classes.
+- Search existing components/hooks/utils and @sito/* libs before writing a new helper.
 - Reuse `@sito/ui`; count every user-facing action with `@sito/feature-usage`.
 
 ## Don't read
