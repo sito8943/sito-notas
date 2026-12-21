@@ -35,6 +35,9 @@ export const readCachedNotes = (): Note[] | undefined => {
         }))
       : undefined;
   } catch (error) {
+    // Log only: this is the offline fallback, not the source of truth. A
+    // corrupt cache means "nothing to show offline"; when the fetch also
+    // fails, Notes shows the load error (isError) with Retry, not "empty"
     console.error(error);
     return undefined;
   }

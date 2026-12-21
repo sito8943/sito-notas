@@ -167,7 +167,9 @@ export const restoreTabsState = (stored: unknown, path: string): TabsState => {
 export const readStoredTabs = (key: string): unknown => {
   try {
     return fromLocalObject<unknown>(key);
-  } catch {
+  } catch (error) {
+    // Log only: unreadable saved tabs start from a fresh single tab
+    console.error(error);
     return undefined;
   }
 };
