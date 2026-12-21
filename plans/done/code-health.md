@@ -2,7 +2,7 @@
 
 Date: 2026-12-21
 
-Status: **planned**
+Status: **done** (0.24.0). Steps 1-4 and 6 done; step 5 (shared `useDebounce` / SW-update dialog) skipped: `@sito/ui` 0.17.0 and `@sito/app-core` 0.1.0-alpha.3 export neither. jscpd (non-blocking in CI, `--min-lines 10`, tests excluded): 12 clones, 0.80% duplicated lines.
 
 Summary: Notes has the best setup of the audited apps: oxlint with `--max-warnings 0`, format/lint/typecheck/test/build in CI (current action majors), pinned pnpm/Node, complete `.env.example`, 42 test files, 0 TODOs in `src`. Remaining gaps are user-invisible errors (console only), an own `useDebounce`, and no TODO/dup guard. Two files carry uncommitted foreign changes: not touched. Related plans: `plans/ui-states.md`, `PLAN-style-lib-alignment.md`.
 
