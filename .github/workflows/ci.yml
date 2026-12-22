@@ -57,10 +57,9 @@ jobs:
       - name: Build
         run: pnpm exec vite build
 
-      # Informational: reports copy-pasted code, never fails the build
+      # Fails when duplication rises above the threshold in .jscpd.json
       - name: Duplicate code (jscpd)
-        continue-on-error: true
-        run: npx --yes jscpd src --min-lines 10 --ignore "**/*.test.ts,**/*.test.tsx" --reporters consoleFull
+        run: npx --yes jscpd@4.3.0
 
   deploy-preview:
     # Fork PRs have no access to secrets
